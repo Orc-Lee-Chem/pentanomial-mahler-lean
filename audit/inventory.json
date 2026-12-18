@@ -1,0 +1,2343 @@
+{
+  "order": [
+    "NewtonTrace",
+    "Actual",
+    "Spectral",
+    "AnalyticTail",
+    "FiniteBasis",
+    "AllRanges",
+    "WeightedSpectrum",
+    "Polar",
+    "FrameBound",
+    "MatrixFrame",
+    "TraceModes",
+    "RootEnergy",
+    "TraceRoots",
+    "Measure",
+    "Quadratic",
+    "Lift",
+    "Compress",
+    "Gram",
+    "Radial",
+    "Basis",
+    "Large",
+    "Minimum",
+    "GList",
+    "GHorner",
+    "GMeasure",
+    "GHeight",
+    "GProof",
+    "GCases2",
+    "GCases20",
+    "GCases32",
+    "GCases39",
+    "GFinite",
+    "Doubles",
+    "DScalar",
+    "DGrid",
+    "GridSum",
+    "SpectralBridge",
+    "UniformLT",
+    "FirstThree",
+    "RootBox",
+    "Arc",
+    "Ray",
+    "SectorPolar",
+    "Bounds",
+    "Distribution",
+    "Disk",
+    "DiskBridge",
+    "PhaseOrder",
+    "OrderLink"
+  ],
+  "modules": {
+    "NewtonTrace": {
+      "kind": "reused",
+      "sha256": "1f452d9b6fb45c89739ca3e73e04a704f6300949fc37509988d72f0905c0ec3d",
+      "theorems": [
+        "NewtonTrace.const_one",
+        "NewtonTrace.succ_coeff",
+        "NewtonTrace.conv_power",
+        "NewtonTrace.conv_coeff",
+        "NewtonTrace.newton",
+        "NewtonTrace.isolate",
+        "NewtonTrace.family_coeff",
+        "NewtonTrace.family_trace",
+        "NewtonTrace.trace_zero"
+      ]
+    },
+    "Actual": {
+      "kind": "reused",
+      "sha256": "965b3d1e396ad157a156fc870aaa616399a2a584e10ed621246fe8b75b030471",
+      "theorems": [
+        "Actual.leading",
+        "Actual.reciprocal",
+        "Actual.from_list",
+        "Actual.actual",
+        "Actual.nonzero",
+        "Actual.invert_list",
+        "Actual.perm",
+        "Actual.pairing"
+      ]
+    },
+    "Spectral": {
+      "kind": "reused",
+      "sha256": "e63b5e52f222e85f9810e1763861c5b510cb855bfdee417bf29bf582968847d9",
+      "theorems": [
+        "Spectral.sum_from_rows",
+        "Spectral.six_factor",
+        "Spectral.entry",
+        "Spectral.power_sum",
+        "Spectral.tail"
+      ]
+    },
+    "AnalyticTail": {
+      "kind": "reused",
+      "sha256": "7408917a7304f37592812b79dc4f6fe489ab6226d5189238c43f3396c8fd9a46",
+      "theorems": [
+        "Spectral.sinh_convex",
+        "Spectral.sinh_contract",
+        "Spectral.sinh_seven_eighths",
+        "Spectral.arsinh_lower",
+        "Spectral.root_cos_minorant",
+        "Spectral.pointwise_tail",
+        "Spectral.analytic_tail"
+      ]
+    },
+    "FiniteBasis": {
+      "kind": "reused",
+      "sha256": "155207b75f719285503b263d693dd06093a2bfb9fc0ccedd8e7f9d853466de30",
+      "theorems": [
+        "Spectral.exp_to_sinh",
+        "Spectral.sinh_four_fifths",
+        "Spectral.sinh_five_eighths",
+        "Spectral.term_nonneg",
+        "Spectral.term_witness",
+        "Spectral.term_rational"
+      ]
+    },
+    "AllRanges": {
+      "kind": "reused",
+      "sha256": "021ce4ccafa20b92c8f82215760cc1575f099294110864faec7fef007cb7723c",
+      "theorems": [
+        "Spectral.bound_7",
+        "Spectral.bound_8",
+        "Spectral.bound_9",
+        "Spectral.bound_10",
+        "Spectral.bound_11",
+        "Spectral.bound_12",
+        "Spectral.bound_13",
+        "Spectral.bound_14",
+        "Spectral.bound_15",
+        "Spectral.bound_16",
+        "Spectral.bound_17",
+        "Spectral.bound_18",
+        "Spectral.bound_19",
+        "Spectral.bound_20",
+        "Spectral.bound_21",
+        "Spectral.bound_22",
+        "Spectral.bound_23",
+        "Spectral.bound_24",
+        "Spectral.bound_25",
+        "Spectral.bound_26",
+        "Spectral.bound_27",
+        "Spectral.all_spectral_sums"
+      ]
+    },
+    "WeightedSpectrum": {
+      "kind": "reused",
+      "sha256": "cb481cb3664fc1835a55879ea68c15e6562bb3d70f53bf2912ced4a58e16012d",
+      "theorems": [
+        "Spectral.weighted_spectrum"
+      ]
+    },
+    "Polar": {
+      "kind": "reused",
+      "sha256": "d41204e78227f8e624d49305d02ac8a4282886f81970d8709d9670a656490d8d",
+      "theorems": [
+        "Spectral.root_concave",
+        "Spectral.price_concave",
+        "Spectral.sum_from_polar"
+      ]
+    },
+    "FrameBound": {
+      "kind": "reused",
+      "sha256": "07a0a338fc693fbda7fedfe846e6b0873d495d6215e1fce43b886e05e48c215f",
+      "theorems": [
+        "Spectral.frame_column",
+        "Spectral.frame_row",
+        "Spectral.price_eig",
+        "Spectral.eig_nn",
+        "Spectral.large_from_frame"
+      ]
+    },
+    "MatrixFrame": {
+      "kind": "reused",
+      "sha256": "c789ff3d76d74afe5e98303ac2becbcf9a22822c58d1850064619b3c713ec108",
+      "theorems": [
+        "MatrixFrame.polar",
+        "MatrixFrame.weights",
+        "MatrixFrame.from_matrix"
+      ]
+    },
+    "TraceModes": {
+      "kind": "reused",
+      "sha256": "5d4954e24bd84688afa822d012fd944751fbb5a452ea0039e42234ac2dcbba1f",
+      "theorems": [
+        "NewtonTrace.trace_entry",
+        "NewtonTrace.sine_mode",
+        "NewtonTrace.negative_modes"
+      ]
+    },
+    "RootEnergy": {
+      "kind": "reused",
+      "sha256": "db35fa615cd3e8bded3f5835a83424a6d5cc3131cfd2a168217ce37f031eb0ee",
+      "theorems": [
+        "RootEnergy.split_roots",
+        "RootEnergy.flip_unit",
+        "RootEnergy.pair",
+        "RootEnergy.psd",
+        "RootEnergy.energy",
+        "RootEnergy.traces"
+      ]
+    },
+    "TraceRoots": {
+      "kind": "reused",
+      "sha256": "6564b101096307bf6c502769aff675fe3dfbba0827ff727ac431db5c6421910c",
+      "theorems": [
+        "TraceRoots.div_step",
+        "TraceRoots.keep",
+        "TraceRoots.five",
+        "TraceRoots.continuous_ev",
+        "TraceRoots.seven_equation",
+        "TraceRoots.lehmer_equation",
+        "TraceRoots.quotient_seven",
+        "TraceRoots.quotient_lehmer",
+        "TraceRoots.root_Ioo",
+        "TraceRoots.trace_seven",
+        "TraceRoots.trace_lehmer",
+        "TraceRoots.exp_sixth",
+        "TraceRoots.below_six"
+      ]
+    },
+    "Measure": {
+      "kind": "reused",
+      "sha256": "aa3a4e2a57c471d3bdbea721162fad9bb507e2e75b28165f5c294cd157006b42",
+      "theorems": [
+        "MeasureLT.log_cost",
+        "MeasureLT.root_lower",
+        "MeasureLT.small",
+        "MeasureLT.from_cost"
+      ]
+    },
+    "Quadratic": {
+      "kind": "reused",
+      "sha256": "2d357562f8ca184a572b671b3b1df08798f09a6de8c3ecfe012e0403c02ced95",
+      "theorems": [
+        "QuadLT.measure",
+        "QuadLT.ge",
+        "QuadLT.im_formula",
+        "QuadLT.real_out",
+        "QuadLT.circle",
+        "QuadLT.positive",
+        "QuadLT.nonreal"
+      ]
+    },
+    "Lift": {
+      "kind": "reused",
+      "sha256": "c59c3d5b7b612b53f003a8f807022d44c7a7c3da3a45ef8cc7d7b9df3cfb5d24",
+      "theorems": [
+        "LiftLT.on_reals",
+        "LiftLT.lifted",
+        "LiftLT.eval6",
+        "LiftLT.eval7",
+        "LiftLT.factor6",
+        "LiftLT.six",
+        "LiftLT.pairprod",
+        "LiftLT.seven"
+      ]
+    },
+    "Compress": {
+      "kind": "reused",
+      "sha256": "8eccffd0a713b5b81a9b85a6edbb0bce22d7fc64b8f16f72c0b8e0ab2ba21c76",
+      "theorems": [
+        "Compress.half",
+        "Compress.project",
+        "Compress.contraction",
+        "Compress.enumerate",
+        "Compress.as_matrix",
+        "Compress.spectral"
+      ]
+    },
+    "Gram": {
+      "kind": "reused",
+      "sha256": "b657394a8de3e388e88244fbed2b9e50ac27f104950b7dc4bce97701d5beb963",
+      "theorems": [
+        "Band.inv_roots",
+        "Band.to_ps",
+        "Band.moment",
+        "Band.formula",
+        "Band.gram_apply",
+        "Band.tri",
+        "Band.symmetry",
+        "Band.gram_eq"
+      ]
+    },
+    "Radial": {
+      "kind": "reused",
+      "sha256": "60b4867f6f9acb8a04d4f9b1c23f654a63fbce83b30c8d5a211eac165697fff3",
+      "theorems": [
+        "Radial.exact_norm",
+        "Radial.contracted",
+        "Radial.coord",
+        "Radial.column"
+      ]
+    },
+    "Basis": {
+      "kind": "reused",
+      "sha256": "6ff9036eb44229bfca22458cb6a0b272573167b88ede6efb6ba7a544d97905f0",
+      "theorems": [
+        "Sines.eval_sum",
+        "Sines.action",
+        "Sines.unit_row",
+        "Sines.inj",
+        "Sines.orth"
+      ]
+    },
+    "Large": {
+      "kind": "reused",
+      "sha256": "39455163e353b4c9ef7c51c227764da83cc568011cf8880d108715c90fdee09a",
+      "theorems": [
+        "MeasureLT.large_log",
+        "MeasureLT.large"
+      ]
+    },
+    "Minimum": {
+      "kind": "reused",
+      "sha256": "00ba2d91ffe1018c09684dcc96f34f8d7dda7a624c29fbc055259c49c99b4bb2",
+      "theorems": [
+        "LTMinimum.lehmer_number",
+        "LTMinimum.gap",
+        "LTMinimum.minimum",
+        "LTMinimum.explicit"
+      ]
+    },
+    "GList": {
+      "kind": "new",
+      "sha256": "e95f229750a83f4d703fd0e658b1ea75b2d519b8e98f206c2996d2d004f84ec6",
+      "theorems": [
+        "Graeffe.init_formula"
+      ]
+    },
+    "GHorner": {
+      "kind": "new",
+      "sha256": "9500d97d3f1f6cdb0be5b111d2e79d750e8cee876751db98d517d104de902d8e",
+      "theorems": [
+        "Graeffe.h_add",
+        "Graeffe.h_scale",
+        "Graeffe.h_mul",
+        "Graeffe.h_split",
+        "Graeffe.h_step",
+        "Graeffe.h_comp",
+        "Graeffe.zeros",
+        "Graeffe.h_start"
+      ]
+    },
+    "GMeasure": {
+      "kind": "new",
+      "sha256": "83a3bd46ef60e04d648415e8b4c6d5a043f4418142293ba63e7e6d1c2df9fd92",
+      "theorems": [
+        "Graeffe.invariant",
+        "Graeffe.square_sub",
+        "Graeffe.minus_sub",
+        "Graeffe.step_measure",
+        "Graeffe.iter_measure"
+      ]
+    },
+    "GHeight": {
+      "kind": "new",
+      "sha256": "4960a900dda993b4566ad259fb5670a0524409703834f7b1ce376e9d67c4ac6b",
+      "theorems": [
+        "Graeffe.beyond",
+        "Graeffe.h_degree",
+        "Graeffe.h_range",
+        "Graeffe.h_total",
+        "Graeffe.sandwich"
+      ]
+    },
+    "GProof": {
+      "kind": "new",
+      "sha256": "ec54ec70006670760dd34677e4d4c4f003f6b0f80d73356f5353c7c30c3e7c36",
+      "theorems": [
+        "Graeffe.lower",
+        "Graeffe.upper"
+      ]
+    },
+    "GCases2": {
+      "kind": "numeric",
+      "sha256": "1e0a5e85f51d173256adfe8178f29b7c33f1d40b107e1e28190913637740e41c",
+      "theorems": [
+        "Graeffe.c2",
+        "Graeffe.c3",
+        "Graeffe.c4",
+        "Graeffe.c5",
+        "Graeffe.h5",
+        "Graeffe.c7",
+        "Graeffe.c8",
+        "Graeffe.c9",
+        "Graeffe.c10",
+        "Graeffe.c11",
+        "Graeffe.c12",
+        "Graeffe.h12",
+        "Graeffe.c13",
+        "Graeffe.c14",
+        "Graeffe.c15",
+        "Graeffe.c16",
+        "Graeffe.c17",
+        "Graeffe.c18",
+        "Graeffe.c19"
+      ]
+    },
+    "GCases20": {
+      "kind": "numeric",
+      "sha256": "74ebe2d9e9263e77cdc93f274e5f0d2bab064ac874187b527fc1bf9de195f05e",
+      "theorems": [
+        "Graeffe.c20",
+        "Graeffe.c21",
+        "Graeffe.c22",
+        "Graeffe.c23",
+        "Graeffe.c24",
+        "Graeffe.c25",
+        "Graeffe.c26",
+        "Graeffe.c27",
+        "Graeffe.c28",
+        "Graeffe.c29",
+        "Graeffe.c30",
+        "Graeffe.c31"
+      ]
+    },
+    "GCases32": {
+      "kind": "numeric",
+      "sha256": "044d3ddd1fe0741bee03aa2b1e57988b066a369537fad6bc133d4d75c0492ad5",
+      "theorems": [
+        "Graeffe.c32",
+        "Graeffe.c33",
+        "Graeffe.c34",
+        "Graeffe.c35",
+        "Graeffe.c36",
+        "Graeffe.c37",
+        "Graeffe.c38"
+      ]
+    },
+    "GCases39": {
+      "kind": "numeric",
+      "sha256": "d9562fcf0c28dcb6d7e372c8e7ac7895e737af763eb33eb41857e3105fe31ef8",
+      "theorems": [
+        "Graeffe.c39",
+        "Graeffe.c40",
+        "Graeffe.c41",
+        "Graeffe.c42",
+        "Graeffe.c43"
+      ]
+    },
+    "GFinite": {
+      "kind": "new",
+      "sha256": "55a030d0cd552c2865e88d862141c2461a3ad317d10a6e1b5de719c7638dd926",
+      "theorems": [
+        "Graeffe.five",
+        "Graeffe.twelve",
+        "Graeffe.finite_gap"
+      ]
+    },
+    "Doubles": {
+      "kind": "new",
+      "sha256": "6b5927b15cf027bea29596d926b80ed57cfc3de0fd9673d1988b39fe4902f976",
+      "theorems": [
+        "Dbl.growS_ok",
+        "Dbl.growC_ok",
+        "Dbl.grow_iter",
+        "Dbl.sinh_upper",
+        "Dbl.startS",
+        "Dbl.startC"
+      ]
+    },
+    "DScalar": {
+      "kind": "new",
+      "sha256": "599fb6c26d79d591377672a46537b1bf19054aa46f04c6f137c23bc4a1b5cbbe",
+      "theorems": [
+        "Dbl.cert",
+        "Dbl.row",
+        "Dbl.by_row"
+      ]
+    },
+    "DGrid": {
+      "kind": "numeric",
+      "sha256": "d84aeb7a9c791976d611c82fcc70d864cae0becc594773a3040b9a80aa4395cd",
+      "theorems": [
+        "Dbl.grid_43",
+        "Dbl.grid_44",
+        "Dbl.grid_45",
+        "Dbl.grid_46",
+        "Dbl.grid_47",
+        "Dbl.grid_48",
+        "Dbl.grid_49",
+        "Dbl.grid_50",
+        "Dbl.grid_51",
+        "Dbl.grid_52",
+        "Dbl.grid_53",
+        "Dbl.grid_54",
+        "Dbl.grid_55",
+        "Dbl.grid_56",
+        "Dbl.grid_57",
+        "Dbl.grid_58",
+        "Dbl.grid_59",
+        "Dbl.grid_60",
+        "Dbl.grid_61",
+        "Dbl.grid_62",
+        "Dbl.grid_63",
+        "Dbl.grid_64",
+        "Dbl.grid_65",
+        "Dbl.grid_66",
+        "Dbl.grid_67",
+        "Dbl.grid_68",
+        "Dbl.grid_69",
+        "Dbl.grid_70",
+        "Dbl.grid_71",
+        "Dbl.grid_72",
+        "Dbl.grid_73",
+        "Dbl.grid_74",
+        "Dbl.grid_75",
+        "Dbl.grid_76",
+        "Dbl.grid_77",
+        "Dbl.grid_78",
+        "Dbl.grid_79",
+        "Dbl.grid_80",
+        "Dbl.grid_81",
+        "Dbl.grid_82",
+        "Dbl.grid_83",
+        "Dbl.grid_84",
+        "Dbl.grid_85",
+        "Dbl.grid_86",
+        "Dbl.grid_87",
+        "Dbl.grid_88",
+        "Dbl.grid_89",
+        "Dbl.grid_90",
+        "Dbl.grid_91",
+        "Dbl.grid_92",
+        "Dbl.grid_93",
+        "Dbl.grid_94",
+        "Dbl.grid_95",
+        "Dbl.grid_96",
+        "Dbl.grid_97",
+        "Dbl.grid_98",
+        "Dbl.grid_99",
+        "Dbl.grid_384",
+        "Dbl.middle"
+      ]
+    },
+    "GridSum": {
+      "kind": "new",
+      "sha256": "39142bc8eda0d68d17adeef410f57adee008d0aa03d2068a8c9393676aec7969",
+      "theorems": [
+        "Dbl.monoG",
+        "Dbl.step_sum",
+        "Dbl.padded",
+        "Dbl.left_grid",
+        "Dbl.compare_grid"
+      ]
+    },
+    "SpectralBridge": {
+      "kind": "new",
+      "sha256": "d20d5dafb7d43b1864a3824dd4b03f88c3744869e740fdcd432c35b955e77068",
+      "theorems": [
+        "MeasureLT.spectrum",
+        "MeasureLT.price_uniform",
+        "MeasureLT.from_sharp_log"
+      ]
+    },
+    "UniformLT": {
+      "kind": "new",
+      "sha256": "88cc152cf2f15f2cc1c99aca582aa9fd853d83664e775d9d715554a94c9bcad9",
+      "theorems": [
+        "Dbl.uniform",
+        "Dbl.spectral_sharp",
+        "Dbl.all_large"
+      ]
+    },
+    "FirstThree": {
+      "kind": "new",
+      "sha256": "0198001cfb73228abd3cd59ca8912aea119bd89b42e963ea43ac37bb8d6b719d",
+      "theorems": [
+        "LTThree.excluded",
+        "LTThree.order",
+        "LTThree.classify",
+        "LTThree.explicit",
+        "LTThree.exactly_three",
+        "LTThree.stronger_cut"
+      ]
+    },
+    "RootBox": {
+      "kind": "new",
+      "sha256": "8e84166bf93a8a793666a067ca0cc98a1ae742e7eae0b3b614fa134dbc19a54a",
+      "theorems": [
+        "Sector.slice",
+        "Sector.endpoints",
+        "Sector.zero_ray"
+      ],
+      "definitions": []
+    },
+    "Arc": {
+      "kind": "new",
+      "sha256": "87a58d28ed50fd7f29601617702b10defb229545f9c36da67ec7389b57e0b7ea",
+      "theorems": [
+        "Sector.signs",
+        "Sector.flip",
+        "Sector.right_pos",
+        "Sector.arc"
+      ],
+      "definitions": [
+        "Sector.count",
+        "Sector.ell",
+        "Sector.sig",
+        "Sector.grid",
+        "Sector.g"
+      ]
+    },
+    "Ray": {
+      "kind": "new",
+      "sha256": "02bcbaa2e7c63e0ee03fce22882859be42192db7bcb8337193f60e38f1b6dc65",
+      "theorems": [
+        "Sector.ray"
+      ],
+      "definitions": [
+        "Sector.phase",
+        "Sector.radial"
+      ]
+    },
+    "SectorPolar": {
+      "kind": "new",
+      "sha256": "a0d0f914b51d51b8e6abac7d1afbb7f3a31c52960810f6f6be3cb1af14894772",
+      "theorems": [
+        "Sector.original",
+        "Sector.lead",
+        "Sector.radius",
+        "Sector.inject",
+        "Sector.trace.mirror",
+        "Sector.trace.inner",
+        "Sector.trace.root",
+        "Sector.realRay",
+        "Sector.offRay"
+      ],
+      "definitions": [
+        "Sector.P",
+        "Sector.trace",
+        "Sector.point"
+      ]
+    },
+    "Bounds": {
+      "kind": "new",
+      "sha256": "fa26658babe72968b3dc06bbddf4d76283e46c99c05dd0e77f51c6c7e73101f1",
+      "theorems": [
+        "Sector.bound",
+        "Sector.circles",
+        "Sector.away"
+      ],
+      "definitions": [
+        "Sector.zone",
+        "Sector.index"
+      ]
+    },
+    "Distribution": {
+      "kind": "new",
+      "sha256": "ce6dd34a54e1adaf6d74e01dddb3eabf372adebd804cf4f91ac79bdf55b93068",
+      "theorems": [
+        "Sector.partition",
+        "Sector.total",
+        "Sector.distribution",
+        "Sector.minus",
+        "Sector.plus"
+      ],
+      "definitions": []
+    },
+    "Disk": {
+      "kind": "new",
+      "sha256": "bc56236e8d30ecbe4e5e397074e22798668cb80cab3e854166dd1d61110e2572",
+      "theorems": [
+        "Disk.far",
+        "Disk.near",
+        "Disk.family_disk"
+      ]
+    },
+    "DiskBridge": {
+      "kind": "integration",
+      "sha256": "242aa47983b1d0afce33be3f839a08a88dae6a7012ec8368ee568894830fada0",
+      "theorems": [
+        "Sector.Cert.monotoneProduct",
+        "Sector.Cert.outerProduct",
+        "Sector.Cert.certify",
+        "Sector.Cert.scaledTest",
+        "Sector.Cert.compare"
+      ],
+      "definitions": [
+        "Sector.Cert.Witness"
+      ]
+    },
+    "PhaseOrder": {
+      "kind": "input",
+      "sha256": "b23487077d13f5a1b853a0b01d9d7bbe77d384855a6d5905f117969c70653bf7",
+      "theorems": [
+        "PhaseOrder.unit",
+        "PhaseOrder.pow_bounds",
+        "PhaseOrder.linear_upper",
+        "PhaseOrder.cubic_upper",
+        "PhaseOrder.quintic_upper",
+        "PhaseOrder.cubic_lower",
+        "PhaseOrder.signed_step",
+        "PhaseOrder.step",
+        "PhaseOrder.window_upper",
+        "PhaseOrder.window",
+        "PhaseOrder.ratio_powers",
+        "PhaseOrder.wide_gap",
+        "PhaseOrder.wide_order",
+        "PhaseOrder.critical_order"
+      ],
+      "definitions": [
+        "PhaseOrder.Ratio"
+      ]
+    },
+    "OrderLink": {
+      "kind": "integration",
+      "sha256": "db00f63634977bb00d4164af9d50d03fae5c30b11e2e1a31a7bfb3686447896b",
+      "theorems": [
+        "Sector.Cert.separated.lt",
+        "Sector.Cert.alternating",
+        "Sector.Cert.endpoint",
+        "Sector.Cert.reversal",
+        "Sector.Cert.excludeTail"
+      ],
+      "definitions": [
+        "Sector.Cert.value",
+        "Sector.Cert.phase",
+        "Sector.Cert.sign",
+        "Sector.Cert.separated"
+      ]
+    }
+  },
+  "axioms": {
+    "NewtonTrace.const_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.succ_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.conv_power": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.conv_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.newton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.isolate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.family_coeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.family_trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.trace_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.leading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.reciprocal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.from_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.actual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.nonzero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.invert_list": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.perm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Actual.pairing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.sum_from_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.six_factor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.power_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.sinh_convex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.sinh_contract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.sinh_seven_eighths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.arsinh_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.root_cos_minorant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.pointwise_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.analytic_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.exp_to_sinh": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.sinh_four_fifths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.sinh_five_eighths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.term_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.term_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.term_rational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_8": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_9": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_10": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_11": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_12": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_13": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_14": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_15": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_16": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_17": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_21": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_24": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_25": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_26": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.bound_27": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.all_spectral_sums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.weighted_spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.root_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.price_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.sum_from_polar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.frame_column": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.frame_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.price_eig": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.eig_nn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Spectral.large_from_frame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MatrixFrame.polar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MatrixFrame.weights": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MatrixFrame.from_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.trace_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.sine_mode": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NewtonTrace.negative_modes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RootEnergy.split_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RootEnergy.flip_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RootEnergy.pair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RootEnergy.psd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RootEnergy.energy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "RootEnergy.traces": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.div_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.keep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.continuous_ev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.seven_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.lehmer_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.quotient_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.quotient_lehmer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.root_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.trace_seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.trace_lehmer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.exp_sixth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TraceRoots.below_six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.log_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.root_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.from_cost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuadLT.measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuadLT.ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuadLT.im_formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuadLT.real_out": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuadLT.circle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuadLT.positive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "QuadLT.nonreal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.on_reals": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.lifted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.eval6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.eval7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.factor6": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.six": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.pairprod": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LiftLT.seven": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Compress.half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Compress.project": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Compress.contraction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Compress.enumerate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Compress.as_matrix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Compress.spectral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.inv_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.to_ps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.moment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.formula": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.gram_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.tri": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.symmetry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Band.gram_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Radial.exact_norm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Radial.contracted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Radial.coord": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Radial.column": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sines.eval_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sines.action": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sines.unit_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sines.inj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sines.orth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.large_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTMinimum.lehmer_number": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTMinimum.gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTMinimum.minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTMinimum.explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.init_formula": [
+      "propext"
+    ],
+    "Graeffe.h_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_scale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.zeros": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.invariant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.square_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.minus_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.step_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.iter_measure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.beyond": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.h_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.sandwich": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.c2": [],
+    "Graeffe.c3": [],
+    "Graeffe.c4": [],
+    "Graeffe.c5": [],
+    "Graeffe.h5": [],
+    "Graeffe.c7": [],
+    "Graeffe.c8": [],
+    "Graeffe.c9": [],
+    "Graeffe.c10": [],
+    "Graeffe.c11": [],
+    "Graeffe.c12": [],
+    "Graeffe.h12": [],
+    "Graeffe.c13": [],
+    "Graeffe.c14": [],
+    "Graeffe.c15": [],
+    "Graeffe.c16": [],
+    "Graeffe.c17": [],
+    "Graeffe.c18": [],
+    "Graeffe.c19": [],
+    "Graeffe.c20": [],
+    "Graeffe.c21": [],
+    "Graeffe.c22": [],
+    "Graeffe.c23": [],
+    "Graeffe.c24": [],
+    "Graeffe.c25": [],
+    "Graeffe.c26": [],
+    "Graeffe.c27": [],
+    "Graeffe.c28": [],
+    "Graeffe.c29": [],
+    "Graeffe.c30": [],
+    "Graeffe.c31": [],
+    "Graeffe.c32": [],
+    "Graeffe.c33": [],
+    "Graeffe.c34": [],
+    "Graeffe.c35": [],
+    "Graeffe.c36": [],
+    "Graeffe.c37": [],
+    "Graeffe.c38": [],
+    "Graeffe.c39": [],
+    "Graeffe.c40": [],
+    "Graeffe.c41": [],
+    "Graeffe.c42": [],
+    "Graeffe.c43": [],
+    "Graeffe.five": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.twelve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Graeffe.finite_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.growS_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.growC_ok": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grow_iter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.sinh_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.startS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.startC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.cert": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.by_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_43": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_44": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_45": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_46": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_47": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_48": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_49": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_50": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_51": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_52": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_53": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_54": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_55": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_56": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_57": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_58": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_59": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_60": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_61": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_62": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_63": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_64": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_65": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_66": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_67": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_69": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_70": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_71": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_72": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_74": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_75": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_76": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_77": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_78": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_79": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_80": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_81": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_82": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_83": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_84": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_85": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_86": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_87": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_88": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_89": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_90": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_91": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_92": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_93": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_94": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_95": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_96": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_97": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_98": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_99": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.grid_384": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.middle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.monoG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.step_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.padded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.left_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.compare_grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.spectrum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.price_uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "MeasureLT.from_sharp_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.uniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.spectral_sharp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Dbl.all_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTThree.excluded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTThree.order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTThree.classify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTThree.explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTThree.exactly_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "LTThree.stronger_cut": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.slice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.endpoints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.zero_ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.flip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.right_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.arc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.count": [],
+    "Sector.ell": [],
+    "Sector.sig": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.grid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.g": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.ray": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.phase": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.radial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.original": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.lead": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.radius": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.inject": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.trace.mirror": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.trace.inner": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.trace.root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.realRay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.offRay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.trace": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.circles": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.away": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.zone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.index": [],
+    "Sector.partition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.distribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.minus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.plus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Disk.far": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Disk.near": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Disk.family_disk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.monotoneProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.outerProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.certify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.scaledTest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.compare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.Witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.pow_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.linear_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.cubic_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.quintic_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.cubic_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.signed_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.window_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.ratio_powers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.wide_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.wide_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.critical_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "PhaseOrder.Ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.separated.lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.alternating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.endpoint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.reversal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.excludeTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.phase": [],
+    "Sector.Cert.sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Sector.Cert.separated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}

@@ -1,0 +1,549 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Half-integral asymptotics and sharp ordering of Mahler measures in two reciprocal families},pdfauthor={Anonymous}}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\itshape Two reciprocal pentanomials}
+\fancyhead[R]{\small Manuscript for review}\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\tfracp}{\tfrac12}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{\bfseries Half-integral asymptotics and sharp ordering of Mahler measures in two reciprocal families}
+\author{Anonymous manuscript}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We obtain expansions to every fixed order for the logarithmic Mahler measures of two reciprocal pentanomials. The coefficients depend on the degree parameter modulo six. For the all-positive family the leading term answers a question of Pengo and agrees with a numerical observation of Condon. The second coefficient is nonzero in all six classes. A contour argument follows the moving collision of two roots. A separate proof uses Lagrange inversion on a fixed grid and gives an error below $3.6N^{-7/2}$ after two terms for $N\ge210$. Exact disk certificates and these estimates give strict monotonicity under a change of sign every three steps, sharp starting indices for four ordering patterns, and the largest inclusive parameter ratio preserving the order of distinct classes.
+\end{abstract}
+
+\section{Statements and the specialization}
+Put $\chi\in\{0,1\}$, $N\ge2$ an integer, and write
+\[
+ F_{N,\chi}(z)=z^{2N}-(-1)^\chi(z^{N+1}+z^N+z^{N-1})+1,\qquad
+ m_{N,\chi}=\sum_{F_{N,\chi}(\rho)=0}\log^+|\rho|.
+\]
+Roots in this sum have their algebraic multiplicities. Set
+\[
+ a=\pi/3,\quad S_0=\sin a=\sqrt3/2,\quad \alpha=3^{1/4},\quad
+ L=\pi^{-1}\int_0^a\ac(\tfrac12+\cos q)\dd q.
+\]
+We use $r\in\{1,\ldots,6\}$ congruent to $N-3\chi$ modulo six and $u=r/6$. In particular the integral class has $u=1$.
+
+\begin{thm}\label{main}
+For every fixed integer $J\ge0$ one has
+\[
+ m_{N,\chi}=L+\sum_{j=0}^J c_{r,j}N^{-3/2-j}+O_J(N^{-5/2-J}).
+\]
+The coefficients are given in \eqref{all}. With $C_r=c_{r,0}$ and $D_r=c_{r,1}$,
+\begin{align}
+ C_r&=2\sqrt{2\pi}\,\alpha\,\zeta(-1/2,u),\nonumber\\
+ D_r&=2\sqrt{2\pi}\left[-\frac{\alpha\sqrt3}{16\pi}\zeta(1/2,u)
+                 -\frac{3\pi}{4\alpha}\zeta(-3/2,u)\right].\label{coeff}
+\end{align}
+All twelve displayed coefficients are nonzero. For $N\ge210$,
+\begin{equation}\label{effective}
+ \left|m_{N,\chi}-L-C_rN^{-3/2}-D_r N^{-5/2}\right|<3.6N^{-7/2}.
+\end{equation}
+\end{thm}
+
+\begin{center}
+\begin{tabular}{crrrr}
+\toprule
+$r$& $N\bmod6$ for $\chi=0$& $N\bmod6$ for $\chi=1$&$C_r$&$D_r$\\\midrule
+1&1&4& $0.4615345577$& $0.0493847175$\\
+2&2&5& $0.6099436257$& $0.0585420692$\\
+3&3&0& $0.4017309329$& $-0.0103446206$\\
+4&4&1& $-0.0302392839$& $-0.0002124865$\\
+5&5&2& $-0.6313260284$& $0.1706987550$\\
+6&0&3& $-1.3715951995$& $0.5607468524$\\
+\bottomrule
+\end{tabular}
+
+\small Absolute errors below $10^{-10}$. Section~\ref{cert} gives rational enclosures.
+\end{center}
+
+\begin{thm}\label{order}
+Use $0$ for class $6$ when listing residues. For every $N\ge2$,
+\[
+ m_{N,\chi}<m_{N+3,1-\chi}<m_{N+6,\chi}<L
+ \quad(r=0,5,4).
+\]
+All three signs reverse for $r=3,1,2$. On combining both signs for $N\le j\le\lambda N$, with $\lambda=(C_1/C_3)^{2/3}$, distinct classes are strictly ordered as
+\[
+ 0,\ 5,\ 4,\ 3,\ 1,\ 2
+\]
+after absent classes are deleted. Every larger ratio fails for every sufficiently large starting index. The comparisons use certified finite calculations.
+\end{thm}
+
+\paragraph{Which question is answered?}
+Let $H(X,Y)=1+X+X^{-1}+Y+Y^{-1}$ and $P=XYH$. The two orders of substitution in the literature give
+\[
+ z^NH(z,z^N)=F_{N,1}(z),\qquad
+ P(z^N,z)=P(z,z^N)=zF_{N,1}(z).
+\]
+Indeed $P=XY^2+(X^2+X+1)Y+X$. Replacing $Y$ by $-Y$ in $H$ gives $-F_{N,0}$ after specialization and multiplication by $z^N$. Jensen's formula in $Y$ gives $m(H)=L$ since $|1+2\cos q|>2$ exactly for $|q|<a$ on the principal interval. These changes by monomials, signs or a torus translation preserve the relevant Mahler integrals.
+
+Condon \cite[\S9.3]{Condon} reports numerical experiments through $1600$. He suggests a main term of period six at exponent $3/2$ and, more tentatively, a residual smaller than every inverse power. The first is confirmed. On $N\equiv3\pmod6$ in the positive family the second would force $D_6=0$, whereas $D_6>0.5607468524$. This concerns the numerical suggestion only. At $(e^{\pm\ii a},-1)$ both $H$ and $H_Y$ vanish, outside the hypotheses of his main theorem. The same exceptional behavior is present after clearing denominators. Pengo \cite[p.~8]{Pengo} asks for the periodic equivalent with $P(z^d,z)$. Our coefficients on integers suffice, and one may extend them periodically to real arguments. The related discussion and plots in \cite[\S5.1]{BGMP} distinguish this question from other asymptotic regimes. Stankov \cite[Theorem 2.1 and \S3.2]{Stankov} already obtains the limiting nonunimodular proportion, including $1/3$ for the positive family. Our use below requires a count at each degree. No priority claim is intended.
+
+\section{A count valid at every degree}\label{count}
+\begin{thm}\label{roots}
+All roots are simple. Inside and outside the unit circle there are each $\ell$ roots and on it $2(N-\ell)$, where
+\[
+ \ell=\#\{j\in\Z:3|2j+\chi|<N\}
+ =\begin{cases}2\lfloor(N-1)/6\rfloor+1&(\chi=0),\\
+                 2\lfloor(N+2)/6\rfloor&(\chi=1).\end{cases}
+\]
+\end{thm}
+\begin{proof}
+On the circle use $g(\theta)=(-1)^\chi\cos(N\theta)-1/2-\cos\theta$. Write $\theta_j=j\pi/N$. For $\ell\le j<N$ there is a zero in $(\theta_j,\theta_{j+1}]$. Indeed $\ell$ has parity opposite to $\chi$ and $\ell+1$ is the least nonnegative integer of parity $\chi$ at least $N/3$. Thus the grid signs alternate starting negative. An equality can occur only at $\theta_{\ell+1}=a$. It belongs to the interval on its left, and $g'(a)=\sin a>0$ provides a positive point in the interval on its right. Neither $0$ nor $\pi$ is a root. Conjugation gives at least $2(N-\ell)$ different circle roots.
+
+For each positive integer $k\equiv\chi\bmod2$ with $3k<N$, write $\theta=(k\pi+d)/N$, $0\le d\le 2/N$. Then $N\ge4$ and $0<\theta<a$. On $0\le A\le2$ consider
+\[
+ H_d(A)=\cosh A\cos d-\tfrac12-\cosh(A/N)\cos\theta .
+\]
+It is negative at zero and positive at two by $\cos d\ge7/8$, $\cosh2>3$ and $\cosh1<2$. The derivative is positive for $A>0$, so the zero $A(d)$ is unique and continuous by compactness. The function
+\[
+ \sinh A(d)\sin d-\sinh(A(d)/N)\sin\theta
+\]
+is negative at zero and positive at $2/N$, by convexity of $\sinh$ on the positive half-line and $\sin(2/N)>1/N$. At an interior zero, $z=\exp(A(d)/N+\ii\theta)$ solves the polynomial equation, by taking the real and imaginary parts after division by $z^N$. The angular sectors are disjoint. Conjugate these roots. For $\chi=0$ there is also a positive real root obtained from $\cosh A=1/2+\cosh(A/N)$, again by bracketing at $0,2$. This gives at least $\ell$ outside roots and reciprocation gives as many inside. The distinct roots exhaust the degree.
+\end{proof}
+
+\section{A pair of analytic roots and a conserved integral}
+Set $t=1/N$, $h=2\pi t$, $\sigma=\chi/2$. For $q=h(j+\sigma)$ and $z=\exp(\ii q+tw)$ the equation is
+\begin{equation}\label{implicit}
+ \Phi(w,q,t)=\cosh w-\tfrac12-\cos(q-\ii tw)=0 .
+\end{equation}
+We first allow $q,t$ to vary continuously. For later estimates we make all domains explicit. Terminating decimals in inequalities are exact rationals.
+
+\begin{lem}\label{two}
+For $|\Re q|\le a+.84$, $|\Im q|\le .84$, $|t|\le .08$ there are precisely two roots of \eqref{implicit} in $|w|<5/2$, counted with multiplicity. Their mean $\ii V$ and squared half-difference $B$ are holomorphic in a neighborhood of this polydomain. Here $|B|\le 25/4$. For real $q,t$, $V,B$ are real. In each of $q$ and $t$ separately, $V$ is odd and $B$ is even.
+\end{lem}
+\begin{proof}
+For $w=x+\ii y$ on the bounding circle,
+\[
+ |\cosh w-1|=2(\sinh^2(x/2)+\sin^2(y/2))\ge2\sin^2(5/4)>1.8
+\]
+by monotonicity of $\sin u/u$ up to $\pi$. For $X+\ii Y=q-\ii tw$ one has $|X|<2\pi/3$, $|Y|\le1.04$, whence
+\[
+ |\cos(X+\ii Y)-1/2|^2=(\cos X-\tfrac12\cosh Y)^2+\tfrac34\sinh^2Y
+ \le 1.3^2+\tfrac34(1.25)^2<1.8^2.
+\]
+Rouch\'e's theorem applies. Taking the integrals of $w^k\Phi_w/\Phi$ on the fixed circle for $k=1,2$ gives the two power sums after division by $2\pi\ii$, even at a collision. They determine the stated functions. The bound follows from the root disk. For real data the pair is invariant under $w\mapsto-\bar w$. Negating either parameter carries the pair to its negative. This also supplies a direct version of the local Weierstrass decomposition, with quadratic factor $(w-\ii V)^2-B$.
+\end{proof}
+
+\begin{lem}\label{endpoint}
+For real $0\le t\le1/210$, the only zeros of $B(\cdot,t)$ in the rectangle of Lemma~\ref{two} are simple zeros at $\pm b(t)$. At the positive endpoint let the common root be $\ii v$, let $X=b+tv$, $c=\cos v$, $S=\sin X$. Then
+\begin{align}
+ &\sin v=tS,\qquad \cos X=c-1/2,\qquad b'=-v,\label{v}\\
+ &b=a-\tfrac{\sqrt3}{4}t^2+E_b,\qquad |E_b|\le t^4/2. \label{b}
+\end{align}
+In particular $b<a$ for $t>0$. On $-b<q<b$ let $f_t(q)=\sqrt{B(q,t)}>0$ and put $f_t=0$ on the rest of the real line. Near $b$,
+\begin{equation}\label{aex}
+ f_t(b-s)=s^{1/2}A(s,t),\quad A(s,t)=\sum_{\nu\ge0} A_\nu(t)s^\nu,
+ \quad |A(s,t)|\le2.73\quad (|s|\le .84).
+\end{equation}
+All $A_\nu$ and $b$ are even real analytic near $t=0$. Furthermore
+\begin{equation}\label{af}
+ A_0(0)=\alpha,\quad A_1(0)=-3/(8\alpha),\quad
+ |A_0(t)-\alpha|\le t^2,\qquad |A_1(t)-A_1(0)|\le650t^2.
+\end{equation}
+\end{lem}
+\begin{proof}
+At a double root we have $\sinh w=\ii t\sin(q-\ii tw)$. The real and imaginary parts give a useful lower bound throughout the disk,
+\[
+ |\sinh w|\ge \frac{\sin(5/2)}{5/2}|w|.
+\] Since $|\sin(q-\ii tw)|<1.6$ we get $|w|<.033$ and $|\cosh w-1|<.001$. On eliminating the sine the quantity $c=\cosh w$ satisfies
+\[
+ 1-c^2=t^2\big(1-(c-1/2)^2\big).
+\]
+The real quadratic has exactly one root close to $1$, in $[.999,1]$, and a negative root, as is seen by signs at $-2,0,.999,1$. Thus $w=\ii v$ is purely imaginary. The cosine at $q+tv$ lies strictly between $-1$ and $1$, so $q$ is real. Within the allowed rectangle there are only the two choices $q+tv=\pm\arccos(c-1/2)$. Conversely for the positive choice the small $v=\arcsin(tS)$ satisfies both equations, and negation gives the other solution. At these points $\Phi_q=\pm S\ne0$, $\Phi_{ww}=c-t^2(c-1/2)>0$. Factoring the quadratic or comparing Taylor coefficients gives
+\[
+ B_q(b,t)=-2S/(c-t^2(c-1/2)).
+\]
+This proves simplicity, positivity to the left up to $-b$, and analyticity by the implicit function theorem. Evenness follows by the uniqueness of the positive endpoint. Differentiating $\Phi=0$ along the collision gives $b'=-v$.
+
+For clarity, $1-c=\sin^2 v/(1+c)\le .51t^2$ and $0\le S-S_0\le .30t^2$ follow by subtracting squares. The bound $x\le\arcsin x\le x+x^3$ for $0\le x\le .01$ follows by bounding its derivative. Hence $|v-S_0 t|\le2t^3$ and integration gives \eqref{b}. On the disk $|s|\le.84$, $B(b-s,t)/s$ has a removable singularity and no zero, since $2b>.84$. Choose its positive square root at $s=0$. The maximum principle gives $|A|\le(5/2)/\sqrt{.84}<2.73$. In particular
+\[
+ A_0(t)^2=\frac{2S}{c-t^2(c-1/2)} .
+\]
+The denominator is at least $1-1.01t^2$. Subtraction of $2S_0$ and division by $A_0+\alpha\ge2.62$ give the first error bound. At $t=0$, comparison of $\cosh(\sqrt s A(s,0))$ with $1+S_0s-s^2/4+O(s^3)$ gives $A_1(0)$.
+
+To bound $A_1(t)$ use a circle of radius $.80$ in $s$. For fixed $q$ in our rectangle, evenness and Cauchy's estimates give
+\[
+ |B(q,t)-B(q,0)|\le \frac{6.25t^2}{.08^2-t^2}<982t^2\qquad (t>0).
+\]
+The change from $q=b-s$ to $a-s$ at $t=0$ costs at most $(6.25/.04)t^2/2$ by the Cauchy derivative bound, since $a-b\le t^2/2$. The coefficient of $s^2$ in $B(b-s,t)$ is $2A_0(t)A_1(t)$. Its change is bounded by the sum of these bounds divided by $.80^2$. Divide by $2A_0(t)\ge2.62$, allowing another $.29t^2/1.31$ for the variation of $A_0$. This gives \eqref{af}.
+\end{proof}
+
+\begin{lem}\label{exact}
+For the range of Lemma~\ref{endpoint},
+\begin{equation}\label{integral}
+ \int_0^{b(t)} f_t(q)\dd q = \pi L .
+\end{equation}
+If $t=1/N$ and $N\ge210$, then
+\begin{equation}\label{sample}
+ m_{N,\chi}= t\sum_{j\in\Z} f_t\big(h(j+\sigma)\big).
+\end{equation}
+\end{lem}
+\begin{proof}
+In the interior write $w=\ii V+f_t$. Implicit differentiation gives $w_t=-\ii w w_q$, so $\partial_t f_t=\partial_q\Im(w^2)/2$. At zero the positive root is real since $V(0,t)=0$. At $b$ the root is purely imaginary. Differentiate the integral up to $b(t)-\eta$ first. The moving boundary contribution and the missing derivative integral are both uniformly $O(\sqrt\eta)$ by \eqref{aex} and analyticity in a neighborhood of the compact parameter interval. Equivalently the differentiated truncated integrals converge uniformly to zero. Passing to the limit gives \eqref{integral} by evaluation at zero.
+
+For $t>0$, any grid point strictly inside $(-a,a)$ is at distance at least $h/6$ from its endpoints. Thus the same points are strictly inside $(-b,b)$. Equation \eqref{implicit} yields an outside root at each, with log modulus $tf_t(q)$. The angular displacement is bounded by $2.5t<h/2$, and the displaced angles lie in $(-\pi,\pi)$. Distinct grid points give distinct roots. Their number is $\ell$ by Theorem~\ref{roots}, proving \eqref{sample}.
+\end{proof}
+
+\section{The complete expansion}
+Let $k$ be the greatest integer satisfying $h(k+\sigma)<b$. Define
+\[
+ \beta(t)=\frac{b(t)-a}{2\pi t},\qquad \delta=b/h-k-\sigma=u+\beta(t).
+\]
+Here $\beta(0)=0$ by continuation. If the grid hits $a$, the strict inequality selects the point one step before it and $\delta=1+\beta(t)$. In all cases $\delta\ge .16$ for $N\ge210$. The even extension at zero gives
+\begin{equation}\label{half}
+ \pi m_{N,\chi}=h\sum_{j\ge0}f_t((j+\sigma)h)
+   -{\bf1}_{\sigma=0}\,h f_t(0)/2 .
+\end{equation}
+
+Fix an even integer $M>J+5/2$. For $p=\nu+1/2$, $0\le\nu\le M-2$, put $G_p(x)=(b-x)_+^p$ on $x\ge0$. Reversing the finite sum and using the shift relation for Hurwitz zeta gives
+\[
+ h\sum_{j\ge0}G_p((j+\sigma)h)=h^{p+1}
+ \{\zeta(-p,\delta)-\zeta(-p,b/h+1-\sigma)\}.
+\]
+Applying Euler--Maclaurin at the large argument gives
+\begin{align}
+ h\sum_{j\ge0}G_p((j+\sigma)h)
+ &=\int_0^\infty G_p(x)\dd x-\sum_{j=1}^{M-1}
+ \frac{B_j(\sigma)}{j!}h^jG_p^{(j-1)}(0)\nonumber\\
+ &\quad + h^{p+1}\zeta(-p,\delta)+O_M(h^M). \label{power}
+\end{align}
+Here $B_j(x)$ denotes a Bernoulli polynomial with $B_1(x)=x-1/2$. For detail, set $Z=b/h+1-\sigma$. The large-argument expansion of $\zeta(-p,Z)$ uses rising factorials. Its retained terms are
+\[
+ -\frac{Z^{p+1}}{p+1}+\frac{Z^p}2+
+ \sum_{j=1}^{M/2}\frac{B_{2j}(0)(-p)_{2j-1}}{(2j)!}Z^{p+1-2j}.
+\] The periodic Bernoulli integral is bounded by a constant times $\int_Z^\infty x^{p-M}\dd x=O_M(Z^{p+1-M})$. The same order covers the last term. This uses $p\le M-3/2$, and $b$ stays in a compact subinterval of $(0,\infty)$. Expanding the other terms in $(1-\sigma)h/b$ and using $B_j(1-\sigma)=(-1)^jB_j(\sigma)$ gives \eqref{power}. In particular the first three boundary signs agree with the shifted formula at the origin.
+
+Subtract $\sum_{\nu=0}^{M-2}A_\nu(t)G_{\nu+1/2}$ from $f_t$ on the half-line. The remainder is $(b-x)_+^{M-1/2}$ times a uniformly analytic function near $b$. Its derivative of order $M-1$ is absolutely continuous, and the order $M$ derivative has uniformly bounded $L^1$ norm, since the worst singularity is $O_M((b-x)^{-1/2})$. Away from $b$ ordinary compactness gives the other bounds. The shifted Euler--Maclaurin formula applies to the remainder, with the same integral and origin terms as in \eqref{power} and no zeta term. Indeed the integral error is bounded by $h^M\|B_M\|_{\infty,[0,1]}\|f_{\rm rem}^{(M)}\|_1/M!$ and the order $M$ boundary term is also $O_M(h^M)$.
+
+On addition, the order-one term vanishes by \eqref{half} or $B_1(1/2)=0$. All even orders involve an odd derivative of $f_t$ at zero, and $B_j(0)=B_j(1/2)=0$ for odd $j>1$. Combining with \eqref{integral} gives
+\[
+ \pi(m_{N,\chi}-L)=
+ \sum_{\nu=0}^{M-2} A_\nu(t)(2\pi t)^{\nu+3/2}
+ \zeta(-\nu-1/2,u+\beta(t))+O_M(t^M).
+\]
+Taylor expansion at $t=0$ is legitimate in each class. Thus
+\begin{equation}\label{all}
+ c_{r,j}=\pi^{-1}\sum_{\nu=0}^j(2\pi)^{\nu+3/2}[t^{j-\nu}]
+ \big(A_\nu(t)\zeta(-\nu-1/2,u+\beta(t))\big).
+\end{equation}
+This is an expansion to any fixed order. No convergence of the formal series is needed. The derivative $\partial_x\zeta(s,x)=-s\zeta(s+1,x)$ gives \eqref{coeff} using $\beta'(0)=-\sqrt3/(8\pi)$ and $A_0'(0)=0$. The endpoint shift and the second Puiseux coefficient both contribute to $D_r$.
+
+
+\section{Effective estimate by contour deformation}\label{eff}
+We give details of the larger complex domains needed for a sharper error estimate. This argument yields, for $t=1/N\le .01$,
+\begin{equation}\label{contourerror}
+ |m_{N,\chi}-L-C_rt^{3/2}-D_rt^{5/2}|\le (2.03+688t)t^{7/2}.
+\end{equation}
+
+\paragraph{Continuation of the pair.}
+Count the roots of \eqref{implicit} in $|\Re w|<2$, $|\Im w|<\pi$ in either of the domains
+\[
+ |\Re q|\le2.06,\quad |\Im q|\le1,\quad |t|\le.01
+ \qquad\text{or}\qquad |q-a|\le.64,\quad |t|\le1/8.
+\]
+There $|w|<3.73$ and $Z=q-\ii tw$ satisfies $|\Re Z|<2.16$, $|\Im Z|<1.11$. Hence $\Re\cos Z>-1.02$ and $|\cos Z|<1.7$. On horizontal sides $\cosh w\le-1$ and on vertical sides $|\cosh w|\ge\sinh 2>2.2$. The domains meet and the count at $q=t=0$ is two. Thus the power sums continue holomorphically as before and $|B|<14$. They agree with the previous pair near the origin by uniqueness and elsewhere on the common connected domain by continuation.
+
+At a collision $d=\cos Z$ solves
+\[
+ (d-1/2)(d+3/2)+t^2(1-d^2)=0 .
+\]
+On $|d-1/2|=.01$ the two terms have moduli at least $.0199$ and at most $.7601/64$, respectively. The other root has real part below $-1.4$, by the sum of roots. For the near root take $X=\arccos d$ near $a$, $S=\sin X$, $v=\arcsin(tS)$ near zero. As $|\sqrt{1-d^2}|>.86$, integration on a radius gives $|X-a|,|S-S_0|<.012$, so $|tS|<.11$ and $|v|<.12$. The identity $\cos v=1/2+d$ follows by squaring and continuity. The real part restriction on $Z$ gives $Z=\pm X$. Both hyperbolic functions of $w$ are then fixed, and $|\Im w|<\pi$ yields $w=\pm\ii v$. Thus the only possible collision points are $\pm b$, $b=X-tv$, with $|b-a|<.027$. Substitution gives a collision whenever the point is in the domain. The derivatives $\Phi_q$ and $\Phi_{ww}$ there are nonzero, as in Lemma~\ref{endpoint}.
+
+The square root $A$ in \eqref{aex} is now holomorphic for $|s|\le .6$, $|t|\le1/8$. Indeed the polydisk lies in the second domain after substitution, the simple zero is removed and the other zero stays outside. The maximum principle gives $|A|<5$. For real $0\le t\le .01$ the radius in $s$ extends to $1$, with $|A|<\sqrt{14}$. To see this, use $b'=-v$ and $1<b\le a$ in the first domain. For real data the symmetry about the imaginary axis and $B>0$ between the endpoints persist. The proof of Lemma~\ref{exact} applies on this larger real interval, using $|\Im w|<\pi$ for separation.
+
+\paragraph{Local bounds.}
+The identities in \eqref{v} give
+\[
+ 0\le 1-\cos v=\frac{t^2 S^2}{1+\cos v}\le .39t^2,\qquad
+ 0\le S-S_0\le .23t^2.
+\]
+Here $S<.88$, $\cos v>.99$ and $S^2-S_0^2=(1/2-d)(1/2+d)$. Integrating $(1-x^2)^{-1/2}\le1+x^2$ up to $tS$ gives $0\le v-S_0t\le .5t^3$. Thus
+\[
+ 0\le a-b-\sqrt3\,t^2/4\le t^4/8,\qquad 0\le a-b\le .434t^2.
+\]
+Since $A_0^2=2S/(\cos v-t^2 d)$ with denominator at least $1-.89t^2$, $0\le A_0-\alpha\le .8t^2$. Write $\eta=-3/(8\alpha)$. Comparison at order $s^3$ gives
+\[
+ A_2(0)=\alpha^{-1}(-\sqrt3/12-\eta^2/2-\alpha^3\eta/6-\alpha^6/720),\quad |A_2(0)|<.07.
+\]
+Evenness and Cauchy's estimate bound $|A_j(t)-A_j(0)|$ by $5(.6)^{-j}64t^2/(1-64t^2)$. This gives $540t^2,900t^2$ for $j=1,2$. The radius-one bound for $j\ge3$ now yields
+\[
+ |A(s,t)-A_0(t)-A_1(t)s|\le.16|s|^2+5|s|^3\qquad (|s|\le.2).
+\]
+
+\paragraph{Frequency estimate.}
+Move the integral $I(y)=\int_{-b}^b f_t(q)e^{\ii yq}\dd q$ upward by $1/5$ for $y\ge100$. Continue $\sqrt B$ from positive values on the lower open edge. There are no interior zeros and small corner arcs vanish by \eqref{aex}. The top costs at most $8e^{-y/5}$. Traversing the right edge downwards gives
+\[
+ e^{\ii(yb-3\pi/4)}\int_0^{1/5}e^{-yv}v^{1/2}A(-\ii v,t)\dd v.
+\]
+The other edge is its conjugate. For the constant and linear terms the cost of extending both integrals is at most $4\int_{1/5}^\infty(1+v^2)e^{-yv}\dd v<e^{-y/5}$ since $|A_0|<1.32$ and $|A_1|<.35$. Hence
+\begin{align*}
+ I(y)&=2\sum_{\nu=0}^1 A_\nu(t)\Gamma(\nu+3/2)y^{-\nu-3/2}
+ \cos(yb-\pi(\nu+3/2)/2)+E(y),\\
+ |E(y)|&\le .32\Gamma(7/2)y^{-7/2}+10\Gamma(9/2)y^{-9/2}+9e^{-y/5}.
+\end{align*}
+The periodization of $f_t$ with period $h$ is continuous, with absolutely summable Fourier coefficients. Its value at $\sigma h$ gives $m_{N,\chi}-L=\pi^{-1}\sum_{k\ge1}(-1)^{k\chi}I(kN)$, using both signs of frequency and \eqref{integral}. Set
+\[
+ Z_\nu(x)=\frac{(2\pi)^{\nu+3/2}}\pi\zeta(-\nu-1/2,x)
+ =\frac{2\Gamma(\nu+3/2)}\pi
+ \sum_{k\ge1}\frac{\cos(2\pi kx-\pi(\nu+3/2)/2)}{k^{\nu+3/2}},
+\]
+by the Hurwitz Fourier formula \cite[\S25.11]{DLMF}. The phase is $\delta=u+(b-a)/(2\pi t)$, also for the integral class. Thus the two terms are $t^{3/2}A_0 Z_0(\delta)$ and $t^{5/2}A_1 Z_1(\delta)$. The summed error divided by $t^{7/2}$ is bounded by
+\[
+ \frac{.32\Gamma(7/2)\zeta(7/2)+10t\Gamma(9/2)\zeta(9/2)}\pi+
+ \frac{9N^{7/2}}{\pi(e^{N/5}-1)}<.391+40t+.060 .
+\]
+Use the midpoint bound $\zeta(s)\le1+(3/2)^{1-s}/(s-1)$ for $s>1$ and monotonicity of the exponential error from $N=100$.
+
+On $[.16,1]$ one has $|Z_0|<1.5$, $|Z_1|<1.2$, $|Z_0'|<6.3$, $|Z_0''|<26$ and $|Z_1'|<14.2$. The Fourier series gives the first two. For the others use $Z_1'=3\pi Z_0$, $Z_0'=\sqrt{2\pi}\zeta(1/2,x)$ and the integral comparisons
+\[
+ -2\sqrt{x}\le\zeta(1/2,x)\le x^{-1/2}-2\sqrt{x},
+ \qquad \zeta(3/2,x)\le x^{-3/2}+2x^{-1/2}.
+\]
+The first follows by subtracting $2\sqrt{k+x}$ from the first $k$ terms before taking the limit. Now $|\delta-u|\le .07t$ and $|\delta-u+\sqrt3\,t/(8\pi)|\le .02t^3$. Restoring \eqref{coeff} costs at most
+\[
+ .8(1.5)+1.32(6.3\cdot .02t+13\cdot .07^2)
+  +540(1.2)t+.29(14.2)(.07)<1.575+648t
+\]
+in the same scale. This proves \eqref{contourerror}, in particular a bound of $5.5$ for $N\ge210$.
+
+\section{Fixed endpoints and the bound in Theorem~\ref{main}}
+This second proof uses only the count in Theorem~\ref{roots} and the fixed endpoint $a$. Put $f(q)=\ac(1/2+\cos q)$ and $d(s)=\cos(a-s)-1/2$. For $s>0$ small,
+\[
+ f(a-s)=\sqrt{s}\,G(s),\qquad
+ G(s)=\sqrt{2d(s)/s}\int_0^1(1+v^2d(s)/2)^{-1/2}\dd v .
+\]
+This follows by integrating the derivative of the inverse hyperbolic sine. The analytic factors take positive values at zero. In $|s|<2a$, $d$ has only a simple zero at zero. For real $d\le-2$ the real part of $a-s$ would be an odd multiple of $\pi$, outside the disk. Thus $G$ is holomorphic there. Along each radius $w=\sqrt s\,G(s)$ satisfies $\cosh w=1+d(s)$ and $|\Im w|<\pi$ by continuity. For $|s|=2$, $|\sinh(\Re w)|\le|\cosh w|\le 1/2+\cosh 2<\sinh 2.2$. Hence $|G|<3$. Write
+\[
+ c_{p,l}^*=[s^l]G(s)^p,\qquad |c_{p,l}^*|\le3^p2^{-l}.
+\]
+In particular $c_{1,0}^*=\alpha$, $c_{1,1}^*=-3/(8\alpha)$.
+
+\paragraph{Rational coefficient bounds.}
+Write $x^{\underline k}$ for a falling factorial. The estimates used below are
+\begin{align*}
+ &\sum_{l\ge1}|c_{1,l}^*|1.8^{l-1}<.5,\quad
+ |c_{1,2}^*|<.064,\quad 15|c_{3,1}^*|/24<.93,\\
+ A_*&=\sum_{l\ge0}|c_{1,l}^*(l+1/2)^{\underline3}|a^{l-5/2}<1.5,\\
+ B_*&=\tfrac16\sum_{l\ge0}|c_{3,l}^*(l+3/2)^{\underline3}|a^{l-3/2}<3.1,\\
+ v_l&=|c_{5,l}^*(l+5/2)^{\underline4}|/120,\quad v_0<.032,\qquad
+ \sum_{l\ge1}v_l a^{l-1}<5 .
+\end{align*}
+Here are reproducible instructions for these finite checks. Set $D(z)=d(\sqrt3 z)$, $H_*(z)=G(\sqrt3 z)/\alpha$. The coefficient of $z^j$ in $D$ is $(-1)^{\lfloor j/2\rfloor}3^{\lceil j/2\rceil}/(2j!)$ for $j\ge1$. Differentiating $f(a-\sqrt3 z)=\sqrt{3z}\,H_*(z)$ and squaring gives
+\[
+ (H_*+2zH_*')^2=\frac{4zD'(z)^2}{3D(z)(2+D(z))}.
+\]
+Take the formal square root with constant term one, then divide coefficient $l$ by $2l+1$. Compute $c_{p,l}^*=\alpha^{p-2l}[z^l]H_*^p$ for $0\le l<70$, bounding $\alpha$ between $1.31607$ and $1.31608$. Bound the first tail by $3(.9)^{70}/.18$. For the three derivative sums the tails are bounded by $(5/2)3^p73^4(.525)^{70}$, since successive ratios in the majorant $3^p(l+3)^4(.525)^l$ are below $3/5$. Using $1<a<1.05$ gives respective upper bounds $.477489,1.243139,2.747168,4.361871$ for the four sums. The accompanying scripts also compute the same bounds directly from the integral for $G$.
+
+\paragraph{Inversion and summation.}
+Suppose $N\ge70$. At each grid point $0\le q=h(k+\sigma)<a$ put $s=a-q$. The distances are $h(j+u)$ in increasing order starting with $j=0$, so $s\ge h/6>t$. On $|v|\le .7s$, $|\Re(q+v)|<a$ and $\Re\cos(q+v)>1/2$. The branch of $f$ with positive real part is analytic there and
+\[
+ |f(q+v)|\le\sqrt{1.7s}(1.32+.85s)\le\sqrt{s}\,M(s),\quad M(s)=1.73+1.11s<2.9.
+\]
+On the boundary $|\tau f(q+v)/v|^2\le2.9^2t/.7^2<1$ for $|\tau|\le t$. Thus $v=-\ii\tau f(q+v)$ has one simple solution, analytic in $\tau$ on a slightly larger disk. At $\tau=t$, $w=f(q+v)$ gives a root $\exp(\ii q+tw)$ outside the circle. Since $|w|<2.9\sqrt{1.05}<\pi$, the open angular sectors are disjoint. Use conjugation for negative $q$ and evenness and uniqueness at zero. These roots exhaust the count, including when $a$ lies on the grid, in which case $u=1$ and the endpoint itself is excluded.
+
+Lagrange inversion for $v$, division by $-\ii\tau$ and taking real parts give
+\[
+ \Re w=\sum_{j\ge0}\frac{(-1)^j t^{2j}}{(2j+1)!}
+           \partial_q^{2j} f(q)^{2j+1}.
+\]
+For $\mathcal Q(P)=h\sum_{0\le q<a}P(q)-{\bf1}_{\sigma=0}hP(0)/2$ on the grid, $m_{N,\chi}=\mathcal Q(\Re w)/\pi$. The $j=2$ term at a point is bounded by $t^4s^{-3/2}(.032+5s)$. For $j\ge3$, Cauchy's bound gives
+\[
+ \frac{\sqrt{s}\,M(s)}{2j+1}\left(\frac{t^2 M(s)^2}{.7^2s}\right)^j .
+\]
+By convexity and the two endpoint values $M(s)^7\le47+1600s$ on $[0,1.05]$. For $T=1/N_0$, the sum from $j=3$ is at most $t^4s^{-3/2}R$ when $t\le T$ and
+\[
+ R>\frac{47T+1600T^2}{7(.7)^6(1-2.9^2T/.7^2)} .
+\]
+On the full grid write $s=a-|q|$. Separating the nearest point at each end and comparing the remaining sums with integrals gives
+\[
+ t^{3/2}\sum s^{-3/2}\le\frac{2(6\sqrt6+3)}{(2\pi)^{3/2}}<2.3,\qquad
+ t\sum s^{-1/2}\le \frac{2\sqrt{6t}}{\sqrt{2\pi}}+\frac{2\sqrt a}\pi<V .
+\]
+Thus terms $j\ge2$ contribute at most $2.3(.032+R)+5VS$ in units of $t^{7/2}$, where $S\ge\sqrt T$.
+
+\paragraph{A quadrature formula including negative powers.}
+For a positive even integer $M$ and half-integer $p\in\Z+1/2$ one has, with $b_M=\sup_{[0,1]}|B_M|$,
+\begin{align*}
+ \mathcal Q((a-q)^p)&=\frac{a^{p+1}}{p+1}
+  +\sum_{\substack{2\le d<M\\d\ {\rm even}}}
+   \frac{B_d(\sigma)}{d!}h^d p^{\underline{d-1}}a^{p-d+1}
+   +{\bf1}_{p<M-1}h^{p+1}\zeta(-p,u)+E,\\
+ |E|&\le \frac{2b_Mh^M}{M!}|p^{\underline{M-1}}|a^{p-M+1}.
+\end{align*}
+If $p>M-1$, shifted Euler--Maclaurin applies directly. The first endpoint correction is removed by half weighting or vanishes for $\sigma=1/2$. Derivatives through order $M-1$ vanish at $a$. Absorb the last origin term and integrate the absolute $M$th derivative for the other half of the bound.
+For $p<M-1$, put $X=a/h$ and $\xi=1-\sigma$. Before subtracting the half weight the sum is $h^{p+1}(\zeta(-p,u)-\zeta(-p,X+\xi))$. Shifted summation gives
+\[
+ \zeta(-p,X+\xi)=-\frac{X^{p+1}}{p+1}
+ -\sum_{d=1}^M\frac{B_d(\xi)}{d!}p^{\underline{d-1}} X^{p-d+1}+E',
+\quad
+ |E'|\le\frac{b_M|p^{\underline M}|}{M!}\int_X^\infty y^{p-M}\dd y .
+\]
+First take $p<-1$ and continue using local uniform convergence of the remainder for $\Re p<M-1$, away from $p=-1$. The first term of the quadrature formula is algebraic even for $p<-1$. No divergent integral at zero has been used. Symmetry of the even Bernoulli polynomials and half weighting give the stated signs and bound.
+
+\paragraph{Two terms and explicit error.}
+Apply the formula with $M=4$ to $f$, and with $M=2$ to $-t^2(f^3)''/6$. The odd derivative at zero vanishes. The integral of $(f^3)''$ vanishes because $(f^3)'$ is zero at both ends. The extracted powers are $1/2,3/2,5/2$ and $-1/2,1/2$ respectively. In particular $(f^3)''$ starts with $3\alpha^3s^{-1/2}/4$, giving the first summand in $D_r$. The other comes from $c_{1,1}^*$. For positive $p$ use
+\[
+ |\zeta(-p,u)|\le 2\Gamma(1+p)(2\pi)^{-1-p}(1+1/p).
+\]
+The remaining two Hurwitz terms, the two quadrature errors ($b_4=1/30$, $b_2=1/6$) and the inversion tail together give, in units of $t^{7/2}$,
+\[
+ 2.3(.032+R)+5VS+.064\frac{15(1.4)}{4\sqrt\pi}+.93\frac3{\sqrt\pi}
+ +S\left(\frac{16\pi^3(1.5)}{360}+\frac{2\pi(3.1)}3\right).
+\]
+Using $3.14<\pi<22/7$, $\sqrt\pi>1.77$ gives
+\[
+\begin{array}{c|ccc|c}
+ N_0&S&V&R&\text{strict upper bound}\\\hline
+ 70&.12&.90&1.61&7.110481\\
+ 100&.10&.86&.95&5.311184\\
+ 210&.07&.80&.36&3.547240
+\end{array}
+\]
+This proves \eqref{effective} without the moving endpoint calculation.
+
+\paragraph{Check at every fixed order.}
+For $J\ge1$ the tail $j\ge J+1$ contributes $O_J(t^{2J+3}\sum s^{-J-1/2})=O_J(t^{J+5/2})$. For $j\le J$ use even $M>J+5/2$ in the power formula with $p=l+1/2-j$. Its errors sum absolutely since the majorant is a polynomial in $l$ times $(a/2)^l$. For $j\ge1$ the algebraic first term after differentiation equals the derivative of order $2j-1$ of $s^{l+j+1/2}$ at $s=a$. These terms sum to zero by evenness at $q=0$, including when $p<-1$. The even-index origin corrections likewise sum to odd derivatives. Only the integral of $f$ and the Hurwitz terms remain. Grouping by $n=j+l$ gives the equivalent formula
+\[
+ c_{r,n}=\frac1\pi\sum_{j=0}^n
+ \frac{(-1)^j c^*_{2j+1,n-j}}{(2j+1)!}
+ (n+1/2)^{\underline{2j}}(2\pi)^{n-2j+3/2}\zeta(2j-n-1/2,u).
+\]
+All terms with $n\le J$ meet $p<M-1$. There are finitely many other extracted powers, absorbed in the error. Equivalence with \eqref{all} follows by uniqueness along each infinite progression.
+\section{Certification and ordering}\label{cert}
+\paragraph{Coefficient signs.}
+Here is a reproducible rational procedure for the table. Use $\pi=4(\arctan(1/2)+\arctan(1/3))$, bracketing each alternating sum by the partial sums with 80 and 81 terms. Bracket every square root by rounding outward on the $10^{-40}$ grid with integer square roots. With $s=-3/2,-1/2,1/2$ and $X=48+u$, use
+\begin{align*}
+ \zeta(s,u)&=\sum_{j=0}^{47}(j+u)^{-s}+\frac{X^{1-s}}{s-1}+\frac12X^{-s}
+  +\sum_{j=1}^8\frac{B_{2j}(0)}{(2j)!}(s)_{2j-1}X^{1-s-2j}+R,\\
+ |R|&\le\frac{|(s)_{16}|X^{-s-15}}{16!(s+15)}
+                 \sum_{j=0}^{16}\binom{16}{j}|B_j(0)|.
+\end{align*}
+This last bound integrates the absolute periodic Bernoulli remainder. Substitution in \eqref{coeff} verifies the table with interval widths below $10^{-18}$. In particular $|C_r|>.03$, $|D_r|<.561$, and
+$-.000212486541<D_4<-.000212486540$.
+
+
+\paragraph{Finite comparison certificates.}
+For each sign and $2\le N\le320$, let $S=10^{19}$, $R=100$, $P_*(w)=S^{2N}F_{N,\chi}(w/S)$. The table in \texttt{centers.json} supplies Gaussian integers $w$ in the closed upper half-plane. Include conjugate centers for the nonreal entries. With $A=P_*(w)$, $B=P_*'(w)$ and $v=\lfloor |w|\rfloor$ the following inequalities hold.
+\begin{gather*}
+ v-R>S,\qquad N(v+1+R)\le (N+2)S,\\
+ |\Re A|+|\Im A|+512N^2 S^{2N-2}R^2<R\max(|\Re B|,|\Im B|).
+\end{gather*}
+Indeed these are integer tests. On the disk of radius $R/S$ about $w/S$, $|F''|\le 4(2N)^2(1+2/N)^{2N}\le1024N^2$. Taylor's formula along each radius and Rouch\'e's theorem therefore give one root. The centers for a single polynomial have pairwise distances exceeding $2R$ before scaling, and the number equals $\ell$. Thus all exterior roots are accounted for. Multiply the intervals $[(v-R)/S,(v+1+R)/S]$ and round outward to denominator $10^{21}$. This encloses $M_{N,\chi}=\exp m_{N,\chi}$, with an empty product of one.
+
+An independent check refines each center by one rational Newton correction rounded down componentwise on a grid finer by $10^8$. In these finer units each disk of radius $1024$ lies strictly inside the initial disk. With $H$ the rescaled polynomial, $w'$ the new center and $r'=1024$, the code verifies
+\[
+ (2N)^2|w'|^2|H(w')|^2<(r')^2|w'H'(w')|^2 .
+\]
+This forces a root by the logarithmic derivative, a sum of $2N$ reciprocals with multiplicities. Disjointness and the count imply uniqueness. This alternative uses no derivative bound of order two.
+
+\paragraph{Alternating steps.}
+Write $n=N$, $h_0=3$, $x=\sqrt{n/(n+h_0)}$, $s=\operatorname{sgn} C_r$. Switching signs preserves $r$. For $n\ge100$, multiplying $s(m_{n,\chi}-m_{n+3,1-\chi})$ by $n^{7/2}$ gives a lower bound
+\[
+ |C_r|n^2(1-x^3)-|D_r|n(1-x^5)-10.8
+ \ \ge\ |C_r|\tfrac92(n-\tfrac92)-|D_r|\tfrac{15}2-10.8 .
+\]
+Indeed $n(1-x^k)\le kh_0/2$ by convexity of $(1+y)^{-k/2}$, and $2n(1-x^3)-3h_0x^3=(n+h_0)x^2(1-x)^2(x+2)\ge0$. Use $|C_4|>.03$, $|D_4|<.001$ and $|C_r|>.4$ otherwise. Both lower bounds are positive. All $632$ finite comparisons for $2\le n\le317$ agree, the smallest certified multiplicative gap being at least $97414578655732/10^{21}$ at $(316,0)$. The limit is $L$, giving the strict one-sided assertions and the six-step order.
+
+\paragraph{The inclusive ratio.}
+The rational enclosures, by cubing, give $1.09693097685<\lambda<1.09693097686$. For a pair of different classes let $n$ be the smaller parameter. Up to $n=209$ all $7090$ unordered pairs with larger parameter at most $1.097n$ pass the prescribed strict order. For $n\ge210$, scaling at $j$ by $n^{7/2}$ gives
+\[
+ n^{7/2}(m_{j,\chi}-L)=C_r n^2 x^3+D_r n x^5+E,\qquad
+ x=\sqrt{n/j},\qquad |E|\le5.5x^7.
+\]
+We have $20/23\le x^3\le1$ and $.79\le x^5\le1$ by $j/n\le1.097$. For each of the fourteen noncritical class pairs the later leading coefficient times its cubic factor exceeds the earlier such product by more than $.06$. To reproduce this check replace a positive coefficient by the interval $[20C/23,C]$ and a negative one by $[C,20C/23]$, with outward coefficient bounds. Subtract the upper end of the earlier interval from the lower end of the later one. Since $.06n^2>2(.57n+5.5)$ the inequalities persist.
+
+For class $3$ at $i$ and class $1$ at $j$, let $x=\sqrt{n/i}$ and $y=\sqrt{n/j}$. Use the exact $j/i\le\lambda$ to get $C_1y^3\ge C_3x^3$. Even at equality,
+\[
+ (D_1n-5.5)y^5\ge .0228(.79)n>.0162n\ge(D_3n+5.5)x^5
+\]
+since $D_1>.049$ and $D_3<-.010$. This proves inclusion of the endpoint.
+
+For $c>\lambda$, the first class $3$ parameter $i$ and last class $1$ parameter $j$ in $[n,cn]$ satisfy $i=n+O(1)$ and $j=cn+O(1)$ since each class appears once every three steps across the two signs. The difference of the corresponding logarithmic measures, later class minus earlier, multiplied by $i^{3/2}$ tends to $C_1c^{-3/2}-C_3<0$. This proves optimality. For example take $i=300000$, $j=329098$, both with $\chi=1$. Then $j/i<1.097$ but
+\[
+ i^{3/2}(m_{i,1}-m_{j,1})>.40173-.461535(i/j)^{3/2}
+ -2(.57/i+19/i^2)>.00002 ,
+\]
+where the last comparison follows by squaring positive quantities. For bounded $v=j-\lambda i$, Taylor expansion of the class $1$ minus class $3$ difference gives
+\[
+ i^{-5/2}\frac{3C_3}{2\lambda}(\beta_*-v)+O(i^{-7/2}),\qquad
+ \beta_*=\frac23\left(\frac{D_1}{C_1}-\lambda\frac{D_3}{C_3}\right)
+ \in(.09016482,.09016483).
+\]
+The expansion alone does not determine the sign when $|v-\beta_*|=O(1/i)$.
+
+\paragraph{Sharp starts and rankings.}
+For consecutive parameters starting at $n$, put $\mathcal O=(0,5,4,3,1,2)$ and let $\mathcal O_2$ repeat each entry twice. The least start after which the indicated order always holds is as follows. The last column gives the actual order one step earlier.
+\begin{center}
+\begin{tabular}{lcccl}
+\toprule
+Signs & Length & Order & Start & Preceding block\\\midrule
+Both &3&$\mathcal O$&10&$0,5,4,1,3,2$\\
+Both &6&$\mathcal O_2$&40&$0,0,5,5,4,4,3,1,3,1,2,2$\\
+$\chi=0$ &6&$\mathcal O$&40&$0,5,4,1,3,2$\\
+$\chi=1$ &6&$\mathcal O$&37&$0,5,4,1,3,2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed $n+5\le\lambda n$ for $n\ge52$. Check the remaining starts directly by disjoint product intervals, including the preceding blocks. Within a class the alternating steps apply.
+
+The same certificates give the first fifty entries for each sign and for the union, with multiplicity by parameter. In the finite set of $638$ entries only $M_{2,1}=M_{3,1}=1$ is a tie. Use increasing parameter to break it. The fiftieth parameters for signs $0,1$ are $180,177$, and the combined fiftieth is $(90,0)$. The accompanying \texttt{top50.csv} and \texttt{both50.csv} give all positions and intervals. Each listed entry has class $0,5$ or $4$ and lies below $e^L$. For each relevant sign all six indices from $315$ to $320$ have measures above the corresponding cutoff. Every larger parameter differs from one of them by a positive multiple of six. Its measure is either larger on an increasing progression or above $e^L$. This excludes all later parameters.
+
+\paragraph{Known individual values.}
+We compared the three tables with Mossinghoff's database \cite{Database}. Divide out cyclotomic polynomials of indices at most $300$, verify the products by remultiplication, and compare the remaining coefficients under $z\mapsto\pm z$. In the combined top fifty, $48$ match the database exactly and the other two are cyclotomic. Each separate list gives $34$ matches. The negative and positive lists have respectively $16$ and $14$ residual polynomials of degree above $200$, beyond the file's range. This finite trial makes no assertion of irreducibility. The claim here concerns the ordering over an infinite parameter set.
+
+\paragraph{Verification boundary.}
+The analytic arguments are proofs on paper. The effective constants and rankings use exact rational and integer computations. A separate Lean development proves the root counts and simplicity for all parameters, the generic disk-to-product implication, and several conditional comparison lemmas. The analytic estimates and individual disk tables remain external to those formal proofs. This family does not settle Lehmer's problem.
+
+\clearpage
+\section*{Reproduction notes}
+All comparisons use integers or enclosing rational intervals. No candidate produced by numerical root finding is used without a separate test. The article can be read independently of a proof assistant.
+
+\begin{center}
+\begin{tabular}{@{}p{.37\linewidth}p{.56\linewidth}@{}}
+\toprule
+File & Check performed\\\midrule
+\texttt{Background/verify.py} & Six pairs of coefficients, the critical ratio and its first shift.\\[3pt]
+\texttt{CheckA/verify.py} & Contour constants and the endpoint displacement estimates.\\[3pt]
+\texttt{CheckB/verify.py} & Local power series and three uniform constants in the fixed-grid argument.\\[3pt]
+\texttt{experiments/enclose.py} & Independent coefficient intervals, differential recurrence for $G$, and comparison margins.\\[3pt]
+\texttt{Finite/verify.py} & Integer Taylor tests, sorted intervals, windows and exceptional pairs.\\[3pt]
+\texttt{experiments/refine.py} & Contained subdisks, logarithmic derivatives, table identities, tail anchors and the failure at $1.097$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two coefficient calculations use different truncations. The second disk calculation uses the same candidate data as the first, with an independent inclusion test. The error constants concern $\log M$, while the CSV interval endpoints concern $M$. A zero exit code checks only the enumerated computations. The analytic passage from those checks to the infinite families is given in the text.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Condon} J.~D. Condon, Asymptotic expansion of the difference of two Mahler measures, \emph{J. Number Theory} \textbf{132} (2012), 1962--1983. \href{https://doi.org/10.1016/j.jnt.2012.02.022}{DOI}, \href{https://arxiv.org/pdf/1111.0241#page=22}{preprint, \S9.3}.
+\bibitem{Pengo} R.~Pengo, \emph{Limits of Mahler measures and exact polynomials}, Oxford lecture, 27 June 2022, \href{https://people.maths.ox.ac.uk/panzer/svlpfg/pengo.pdf#page=8}{slide 8}.
+\bibitem{BGMP} F.~Brunault, A.~Guilloux, M.~Mehrabdollahei and R.~Pengo, Limits of Mahler measures in multiple variables, \emph{Ann. Inst. Fourier}, \href{https://doi.org/10.5802/aif.3611}{doi:10.5802/aif.3611}, \href{https://arxiv.org/abs/2203.12259}{arXiv:2203.12259}.
+\bibitem{Stankov} D.~Stankov, The number of unimodular roots of some reciprocal polynomials, \href{https://arxiv.org/abs/1909.12986}{arXiv:1909.12986}, especially \S3.2.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/2.10}{\S2.10} and \href{https://dlmf.nist.gov/25.11}{\S25.11}, Euler--Maclaurin summation and the Hurwitz zeta function.
+\bibitem{Database} M.~J. Mossinghoff, \href{https://github.com/mossinghoff/Mahler-Measure-Database}{Mahler Measure Database}, file \texttt{AllSmallMeasures\_200.txt}. The auxiliary comparison uses the SHA-256 digest recorded in the accompanying instructions.
+\end{thebibliography}
+\end{document}

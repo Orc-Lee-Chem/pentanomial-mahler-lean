@@ -1,0 +1,4 @@
+PASS rectangles and local collision constants.
+PASS endpoint coefficients.
+PASS tail constants 2.03 + 688/N, 9 (N>=100), 5.5 (N>=210).
+PASS six-step dominance with the two sets of coefficient bounds.

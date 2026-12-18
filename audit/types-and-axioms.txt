@@ -1,0 +1,1023 @@
+NewtonTrace.const_one (l : List ℂ) : (NewtonTrace.poly l).coeff 0 = 1
+'NewtonTrace.const_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.succ_coeff (z : ℂ) (l : List ℂ) (n : ℕ) :
+  (NewtonTrace.poly (z :: l)).coeff (n + 1) = (NewtonTrace.poly l).coeff (n + 1) - z * (NewtonTrace.poly l).coeff n
+'NewtonTrace.succ_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.conv_power (a : ℕ → ℂ) (z : ℂ) (n : ℕ) :
+  NewtonTrace.conv a (fun k => z ^ k) (n + 1) = a n * z + z * NewtonTrace.conv a (fun k => z ^ k) n
+'NewtonTrace.conv_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.conv_coeff (l : List ℂ) (z : ℂ) (b : ℕ → ℂ) (n : ℕ) :
+  NewtonTrace.conv (⇑(NewtonTrace.poly (z :: l)).coeff) b (n + 1) =
+    NewtonTrace.conv (⇑(NewtonTrace.poly l).coeff) b (n + 1) - z * NewtonTrace.conv (⇑(NewtonTrace.poly l).coeff) b n
+'NewtonTrace.conv_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.newton (l : List ℂ) (n : ℕ) :
+  ↑n * (NewtonTrace.poly l).coeff n + NewtonTrace.conv (⇑(NewtonTrace.poly l).coeff) (NewtonTrace.ps l) n = 0
+'NewtonTrace.newton' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.isolate (l : List ℂ) (n : ℕ) (hn : 0 < n)
+  (hv : ∀ (j : ℕ), 0 < j → j < n → (NewtonTrace.poly l).coeff j * NewtonTrace.ps l (n - j) = 0) :
+  NewtonTrace.ps l n = -(↑n * (NewtonTrace.poly l).coeff n)
+'NewtonTrace.isolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.family_coeff (N j : ℕ) (hN : 5 ≤ N) (hj : 0 < j) (hu : j ≤ 2 * N - 3) :
+  (NewtonTrace.family N).coeff j = if j = N - 1 ∨ j = N ∨ j = N + 1 then -1 else 0
+'NewtonTrace.family_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.family_trace (N : ℕ) (hN : 5 ≤ N) (l : List ℂ) (hl : NewtonTrace.poly l = NewtonTrace.family N) (n : ℕ)
+  (hn : 0 < n) (hu : n ≤ 2 * N - 3) : NewtonTrace.ps l n = if n = N - 1 ∨ n = N ∨ n = N + 1 then ↑n else 0
+'NewtonTrace.family_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.trace_zero (l : List ℂ) : NewtonTrace.ps l 0 = ↑l.length
+'NewtonTrace.trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.leading (n : ℕ) (hn : 2 ≤ n) : (NewtonTrace.family n).natDegree = 2 * n ∧ (NewtonTrace.family n).Monic
+'Actual.leading' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.reciprocal (n : ℕ) (hn : 2 ≤ n) : (NewtonTrace.family n).reverse = NewtonTrace.family n
+'Actual.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.from_list (l : List ℂ) :
+  (Multiset.map (fun x => Polynomial.X - Polynomial.C x) ↑l).prod.reverse = NewtonTrace.poly l
+'Actual.from_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.actual (n : ℕ) (hn : 2 ≤ n) :
+  (NewtonTrace.family n).roots.toList.length = 2 * n ∧
+    NewtonTrace.poly (NewtonTrace.family n).roots.toList = NewtonTrace.family n
+'Actual.actual' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.nonzero (n : ℕ) (hn : 2 ≤ n) (z : ℂ) (hz : z ∈ (NewtonTrace.family n).roots) : z ≠ 0
+'Actual.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.invert_list (l : List ℂ) (hl : ∀ z ∈ l, z ≠ 0) : (NewtonTrace.poly l).roots = Multiset.map (fun z => z⁻¹) ↑l
+'Actual.invert_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.perm (n : ℕ) (hn : 2 ≤ n) :
+  Multiset.map (fun z => (star z)⁻¹) (NewtonTrace.family n).roots = (NewtonTrace.family n).roots
+'Actual.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Actual.pairing (n : ℕ) (hn : 2 ≤ n) :
+  Multiset.map (fun z => (star z)⁻¹) (Multiset.filter (fun z => 1 < ‖z‖) (NewtonTrace.family n).roots) =
+    Multiset.filter (fun z => ‖z‖ < 1) (NewtonTrace.family n).roots
+'Actual.pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.sum_from_rows {ι κ : Type} (rows : Finset ι) (cols : Finset κ) (w : ι → κ → ℝ) (cost : κ → ℝ) (price : ι → ℝ)
+  (row : ∀ i ∈ rows, ∑ j ∈ cols, w i j = 1) (col : ∀ j ∈ cols, ∑ i ∈ rows, w i j * price i ≤ cost j) :
+  ∑ i ∈ rows, price i ≤ ∑ j ∈ cols, cost j
+'Spectral.sum_from_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.six_factor (x : ℝ) :
+  x ^ 12 - x ^ 7 - x ^ 6 - x ^ 5 + 1 =
+    (x ^ 2 - x + 1) * (x ^ 10 + x ^ 9 - x ^ 7 - x ^ 6 - x ^ 5 - x ^ 4 - x ^ 3 + x + 1)
+'Spectral.six_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.entry (n d : ℕ) (s : ℕ → ℝ) (h0 : s 0 = 2 * ↑n) (hn : s n = ↑n) (hp : s (n + 1) = ↑n + 1)
+  (hm : s (n - 1) = ↑n - 1) (hz : ∀ (j : ℕ), 0 < j → j ≤ 2 * n - 3 → j ≠ n - 1 → j ≠ n → j ≠ n + 1 → s j = 0)
+  (h : 5 ≤ n) (hd : d ≤ n - 3) :
+  2 * s d - s (n + d) - s (n - d) = if d = 0 then 2 * ↑n else if d = 1 then -2 * ↑n else 0
+'Spectral.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.power_sum (k : ℕ) : 6 * ∑ i ∈ Finset.range k, (↑i + 1) ^ 2 = ↑k * (↑k + 1) * (2 * ↑k + 1)
+'Spectral.power_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.tail (m k : ℕ) (hm : 28 ≤ m) (hk : k = (m - 1) / 3) (b : ℕ → ℝ)
+  (hb : ∀ i ∈ Finset.range k, 7 * (↑m ^ 2 - 10 * (↑i + 1) ^ 2) ≤ 8 * ↑m ^ 3 * b i) : 1 / 6 < ∑ i ∈ Finset.range k, b i
+'Spectral.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.sinh_convex : ConvexOn ℝ (Set.Ici 0) Real.sinh
+'Spectral.sinh_convex' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.sinh_contract {t u : ℝ} (ht : 0 ≤ t) (hu : 0 ≤ u) (hu1 : u ≤ 1) : Real.sinh (u * t) ≤ u * Real.sinh t
+'Spectral.sinh_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.sinh_seven_eighths : Real.sinh (7 / 8) ≤ 1
+'Spectral.sinh_seven_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.arsinh_lower {z : ℝ} (hz : 0 ≤ z) (hz1 : z ≤ 1) : 7 / 8 * z ≤ Real.arsinh z
+'Spectral.arsinh_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.root_cos_minorant (m r : ℝ) (hm : 0 < m) : m ^ 2 - 10 * r ^ 2 ≤ m ^ 2 * √(2 * Real.cos (r * Real.pi / m) - 1)
+'Spectral.root_cos_minorant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.pointwise_tail (m r : ℝ) (hm : 2 ≤ m) : 7 * (m ^ 2 - 10 * r ^ 2) ≤ 8 * m ^ 3 * Spectral.spectralTerm m r
+'Spectral.pointwise_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.analytic_tail (m : ℕ) (hm : 28 ≤ m) :
+  1 / 6 < ∑ i ∈ Finset.range ((m - 1) / 3), Spectral.spectralTerm (↑m) (↑i + 1)
+'Spectral.analytic_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.exp_to_sinh {x y z : ℝ} (_hy : 0 < y) (hx : Real.exp x ≤ y) (hz : y - y⁻¹ ≤ 2 * z) : Real.sinh x ≤ z
+'Spectral.exp_to_sinh' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.sinh_four_fifths : Real.sinh (4 / 5) ≤ 889 / 1000
+'Spectral.sinh_four_fifths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.sinh_five_eighths : Real.sinh (5 / 8) ≤ 67 / 100
+'Spectral.sinh_five_eighths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.term_nonneg {m r : ℝ} (hm : 2 ≤ m) : 0 ≤ Spectral.spectralTerm m r
+'Spectral.term_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.term_witness (m r a z : ℝ) (hm : 2 ≤ m) (hs : Real.sinh a ≤ z)
+  (h : z ^ 2 * (m ^ 2 - 1) * m ^ 2 ≤ (m - 1 / 2) ^ 2 * (m ^ 2 - 10 * r ^ 2)) :
+  a / (m - 1 / 2) ≤ Spectral.spectralTerm m r
+'Spectral.term_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.term_rational (m r z : ℝ) (hm : 2 ≤ m) (hz : 0 ≤ z) (hu : z ≤ 1)
+  (h : z ^ 2 * (m ^ 2 - 1) * m ^ 2 ≤ (m - 1 / 2) ^ 2 * (m ^ 2 - 10 * r ^ 2)) :
+  7 / 8 * z / (m - 1 / 2) ≤ Spectral.spectralTerm m r
+'Spectral.term_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_7 : 1 / 6 < ∑ i ∈ Finset.range 2, Spectral.spectralTerm 7 (↑i + 1)
+'Spectral.bound_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_8 : 1 / 6 < ∑ i ∈ Finset.range 2, Spectral.spectralTerm 8 (↑i + 1)
+'Spectral.bound_8' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_9 : 1 / 6 < ∑ i ∈ Finset.range 2, Spectral.spectralTerm 9 (↑i + 1)
+'Spectral.bound_9' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_10 : 1 / 6 < ∑ i ∈ Finset.range 3, Spectral.spectralTerm 10 (↑i + 1)
+'Spectral.bound_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_11 : 1 / 6 < ∑ i ∈ Finset.range 3, Spectral.spectralTerm 11 (↑i + 1)
+'Spectral.bound_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_12 : 1 / 6 < ∑ i ∈ Finset.range 3, Spectral.spectralTerm 12 (↑i + 1)
+'Spectral.bound_12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_13 : 1 / 6 < ∑ i ∈ Finset.range 4, Spectral.spectralTerm 13 (↑i + 1)
+'Spectral.bound_13' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_14 : 1 / 6 < ∑ i ∈ Finset.range 4, Spectral.spectralTerm 14 (↑i + 1)
+'Spectral.bound_14' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_15 : 1 / 6 < ∑ i ∈ Finset.range 4, Spectral.spectralTerm 15 (↑i + 1)
+'Spectral.bound_15' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_16 : 1 / 6 < ∑ i ∈ Finset.range 5, Spectral.spectralTerm 16 (↑i + 1)
+'Spectral.bound_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_17 : 1 / 6 < ∑ i ∈ Finset.range 5, Spectral.spectralTerm 17 (↑i + 1)
+'Spectral.bound_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_18 : 1 / 6 < ∑ i ∈ Finset.range 5, Spectral.spectralTerm 18 (↑i + 1)
+'Spectral.bound_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_19 : 1 / 6 < ∑ i ∈ Finset.range 6, Spectral.spectralTerm 19 (↑i + 1)
+'Spectral.bound_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_20 : 1 / 6 < ∑ i ∈ Finset.range 6, Spectral.spectralTerm 20 (↑i + 1)
+'Spectral.bound_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_21 : 1 / 6 < ∑ i ∈ Finset.range 6, Spectral.spectralTerm 21 (↑i + 1)
+'Spectral.bound_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_22 : 1 / 6 < ∑ i ∈ Finset.range 7, Spectral.spectralTerm 22 (↑i + 1)
+'Spectral.bound_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_23 : 1 / 6 < ∑ i ∈ Finset.range 7, Spectral.spectralTerm 23 (↑i + 1)
+'Spectral.bound_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_24 : 1 / 6 < ∑ i ∈ Finset.range 7, Spectral.spectralTerm 24 (↑i + 1)
+'Spectral.bound_24' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_25 : 1 / 6 < ∑ i ∈ Finset.range 8, Spectral.spectralTerm 25 (↑i + 1)
+'Spectral.bound_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_26 : 1 / 6 < ∑ i ∈ Finset.range 8, Spectral.spectralTerm 26 (↑i + 1)
+'Spectral.bound_26' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.bound_27 : 1 / 6 < ∑ i ∈ Finset.range 8, Spectral.spectralTerm 27 (↑i + 1)
+'Spectral.bound_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.all_spectral_sums (m : ℕ) (hm : 7 ≤ m) :
+  1 / 6 < ∑ i ∈ Finset.range ((m - 1) / 3), Spectral.spectralTerm (↑m) (↑i + 1)
+'Spectral.all_spectral_sums' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.weighted_spectrum {ι κ : Type} (rows : Finset ι) (cols : Finset κ) (w : ι → κ → ℝ) (cost : κ → ℝ)
+  (eta mu : ι → ℝ) (φ : ℝ → ℝ) (hφ : ConcaveOn ℝ (Set.Ici 0) φ) (hz : φ 0 = 0) (hm : MonotoneOn φ (Set.Ici 0))
+  (hne : ∀ i ∈ rows, 0 ≤ eta i) (hmu : ∀ i ∈ rows, eta i ≤ mu i) (hpos : ∀ i ∈ rows, ∀ j ∈ cols, 0 ≤ w i j)
+  (hrow : ∀ i ∈ rows, ∑ j ∈ cols, w i j = 1) (hcol : ∀ j ∈ cols, ∑ i ∈ rows, w i j ≤ 1)
+  (hc : ∀ j ∈ cols, φ (∑ i ∈ rows, w i j * mu i) ≤ cost j) : ∑ i ∈ rows, φ (eta i) ≤ ∑ j ∈ cols, cost j
+'Spectral.weighted_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.root_concave : ConcaveOn ℝ (Set.Ici 0) Real.sqrt
+'Spectral.root_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.price_concave {A D : ℝ} (hA : 0 < A) (hD : 0 < D) : ConcaveOn ℝ (Set.Ici 0) (Spectral.price A D)
+'Spectral.price_concave' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.sum_from_polar {ι κ : Type} (rows : Finset ι) (cols : Finset κ) (w : ι → κ → ℝ) (cost : κ → ℝ) (eta : ι → ℝ)
+  (A D : ℝ) (hA : 0 < A) (hD : 0 < D) (hne : ∀ i ∈ rows, 0 ≤ eta i) (hpos : ∀ i ∈ rows, ∀ j ∈ cols, 0 ≤ w i j)
+  (hrow : ∀ i ∈ rows, ∑ j ∈ cols, w i j = 1) (hcol : ∀ j ∈ cols, ∑ i ∈ rows, w i j ≤ 1)
+  (hc : ∀ j ∈ cols, √(∑ i ∈ rows, w i j * eta i) ≤ A * Real.sinh (D * cost j)) :
+  ∑ i ∈ rows, Spectral.price A D (eta i) ≤ ∑ j ∈ cols, cost j
+'Spectral.sum_from_polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.frame_column {ι κ : Type} [DecidableEq ι] (s : Finset ι) (c : Finset κ) (u : ι → κ → ℂ)
+  (orth : ∀ i ∈ s, ∀ k ∈ s, ∑ j ∈ c, u i j * (starRingEnd ℂ) (u k j) = if i = k then 1 else 0) (j : κ) (hj : j ∈ c) :
+  ∑ i ∈ s, Complex.normSq (u i j) ≤ 1
+'Spectral.frame_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.frame_row {ι κ : Type} [DecidableEq ι] (s : Finset ι) (c : Finset κ) (u : ι → κ → ℂ)
+  (orth : ∀ i ∈ s, ∀ k ∈ s, ∑ j ∈ c, u i j * (starRingEnd ℂ) (u k j) = if i = k then 1 else 0) (i : ι) (hi : i ∈ s) :
+  ∑ j ∈ c, Complex.normSq (u i j) = 1
+'Spectral.frame_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.price_eig {m r : ℝ} (hm : 2 ≤ m) :
+  Spectral.price (Spectral.amp m) (m - 1 / 2) (Spectral.eig m r) = Spectral.spectralTerm m r
+'Spectral.price_eig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.eig_nn (m i : ℕ) (hm : 7 ≤ m) (hi : i ∈ Finset.range ((m - 1) / 3)) : 0 ≤ Spectral.eig (↑m) (↑i + 1)
+'Spectral.eig_nn' depends on axioms: [propext, Classical.choice, Quot.sound]
+Spectral.large_from_frame {κ : Type} (m : ℕ) (hm : 7 ≤ m) (c : Finset κ) (t : κ → ℝ) (u : ℕ → κ → ℂ)
+  (orth :
+    ∀ i ∈ Finset.range ((m - 1) / 3),
+      ∀ k ∈ Finset.range ((m - 1) / 3), ∑ j ∈ c, u i j * (starRingEnd ℂ) (u k j) = if i = k then 1 else 0)
+  (cols :
+    ∀ j ∈ c,
+      √(∑ i ∈ Finset.range ((m - 1) / 3), Complex.normSq (u i j) * Spectral.eig (↑m) (↑i + 1)) ≤
+        Spectral.amp ↑m * Real.sinh ((↑m - 1 / 2) * t j)) :
+  1 / 6 < ∑ j ∈ c, t j
+'Spectral.large_from_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatrixFrame.polar {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] (B : Matrix ι κ ℂ) (E : Matrix ι ι ℂ)
+  (he : E.PosDef) (h : (B * B.conjTranspose - E).PosSemidef) :
+  ∃ U, U * U.conjTranspose = 1 ∧ (B.conjTranspose * B - U.conjTranspose * E * U).PosSemidef
+'MatrixFrame.polar' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatrixFrame.weights {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] (B : Matrix ι κ ℂ) (η : ι → ℝ)
+  (he : ∀ (i : ι), 0 < η i) (h : (B * B.conjTranspose - Matrix.diagonal fun i => ↑(η i)).PosSemidef) :
+  ∃ U,
+    (∀ (i k : ι), ∑ j, U i j * (starRingEnd ℂ) (U k j) = if i = k then 1 else 0) ∧
+      ∀ (j : κ), ∑ i, Complex.normSq (U i j) * η i ≤ ∑ i, Complex.normSq (B i j)
+'MatrixFrame.weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+MatrixFrame.from_matrix {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] (B : Matrix ι κ ℂ) (η : ι → ℝ)
+  (cost : κ → ℝ) (A D : ℝ) (ha : 0 < A) (hd : 0 < D) (he : ∀ (i : ι), 0 < η i)
+  (h : (B * B.conjTranspose - Matrix.diagonal fun i => ↑(η i)).PosSemidef)
+  (bound : ∀ (j : κ), √(∑ i, Complex.normSq (B i j)) ≤ A * Real.sinh (D * cost j)) :
+  ∑ i, Spectral.price A D (η i) ≤ ∑ j, cost j
+'MatrixFrame.from_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.trace_entry (N d : ℕ) (hN : 5 ≤ N) (hd : d ≤ N - 3) (l : List ℂ) (hlen : l.length = 2 * N)
+  (hl : NewtonTrace.poly l = NewtonTrace.family N) :
+  2 * (NewtonTrace.ps l d).re - (NewtonTrace.ps l (N + d)).re - (NewtonTrace.ps l (N - d)).re =
+    if d = 0 then 2 * ↑N else if d = 1 then -2 * ↑N else 0
+'NewtonTrace.trace_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.sine_mode (m r : ℕ) (hm : 2 ≤ m) (hr : 1 ≤ r) (hrm : r < m) :
+  NewtonTrace.mode m r 0 = 0 ∧
+    NewtonTrace.mode m r m = 0 ∧
+      0 < NewtonTrace.mode m r 1 ∧
+        ∀ (i : ℕ),
+          1 ≤ i →
+            i < m →
+              2 * (↑m + 1) * (NewtonTrace.mode m r i - NewtonTrace.mode m r (i - 1) - NewtonTrace.mode m r (i + 1)) =
+                -2 * Spectral.eig ↑m ↑r * NewtonTrace.mode m r i
+'NewtonTrace.sine_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+NewtonTrace.negative_modes (m r : ℕ) (hm : 2 ≤ m) (hr : 1 ≤ r) (hrm : r < m) : 0 < Spectral.eig ↑m ↑r ↔ r ≤ (m - 1) / 3
+'NewtonTrace.negative_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RootEnergy.split_roots (n : ℕ) (hn : 2 ≤ n) :
+  RootEnergy.outside n + Multiset.map RootEnergy.flip (RootEnergy.outside n) + RootEnergy.circle n =
+    (NewtonTrace.family n).roots
+'RootEnergy.split_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+RootEnergy.flip_unit {z : ℂ} (h : ‖z‖ = 1) : RootEnergy.flip z = z
+'RootEnergy.flip_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+RootEnergy.pair {ι : Type} (v : ℂ → ι → ℂ) (w : ℂ → ℝ) (z : ℂ) (hw : w z ≠ 0) :
+  RootEnergy.term v z + RootEnergy.term v (RootEnergy.flip z) +
+      (RootEnergy.cross (RootEnergy.diff v w z) (RootEnergy.diff v w z) +
+        RootEnergy.cross (RootEnergy.diff v w z) (RootEnergy.diff v w z)) =
+    RootEnergy.cross (RootEnergy.mean v w z) (RootEnergy.mean v w z) +
+      RootEnergy.cross (RootEnergy.mean v w z) (RootEnergy.mean v w z)
+'RootEnergy.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+RootEnergy.psd {ι : Type} (s : Multiset ℂ) (v : ℂ → ι → ℂ) : (RootEnergy.mass s v).PosSemidef
+'RootEnergy.psd' depends on axioms: [propext, Classical.choice, Quot.sound]
+RootEnergy.energy {ι : Type} (n : ℕ) (hn : 2 ≤ n) (v : ℂ → ι → ℂ) (w : ℂ → ℝ) (hw : ∀ (z : ℂ), w z ≠ 0) :
+  have D := RootEnergy.mass (RootEnergy.outside n) (RootEnergy.diff v w);
+  (RootEnergy.gram n v + (D + D)).PosSemidef
+'RootEnergy.energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+RootEnergy.traces (n d : ℕ) (hn : 5 ≤ n) (hd : d ≤ n - 3) :
+  have l := (NewtonTrace.family n).roots.toList;
+  2 * (NewtonTrace.ps l d).re - (NewtonTrace.ps l (n + d)).re - (NewtonTrace.ps l (n - d)).re =
+    if d = 0 then 2 * ↑n else if d = 1 then -2 * ↑n else 0
+'RootEnergy.traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.div_step (cs : List ℝ) (r x : ℝ) :
+  TraceRoots.ev cs x = TraceRoots.ev cs r + (x - r) * TraceRoots.ev (TraceRoots.peel cs r) x
+'TraceRoots.div_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.keep (cs : List ℝ) (r x : ℝ) (h : r < x) (hr : TraceRoots.ev cs r = 0) (hx : TraceRoots.ev cs x = 0) :
+  TraceRoots.ev (TraceRoots.peel cs r) x = 0
+'TraceRoots.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.five (cs : List ℝ) (a b c d e : ℝ) (hab : a < b) (hbc : b < c) (hcd : c < d) (hde : d < e)
+  (ha : TraceRoots.ev cs a = 0) (hb : TraceRoots.ev cs b = 0) (hc : TraceRoots.ev cs c = 0)
+  (hd : TraceRoots.ev cs d = 0) (he : TraceRoots.ev cs e = 0) (x : ℝ) :
+  TraceRoots.ev cs x =
+    (x - a) * (x - b) * (x - c) * (x - d) * (x - e) * TraceRoots.ev (TraceRoots.reduced cs a b c d e) x
+'TraceRoots.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.continuous_ev (cs : List ℝ) : Continuous (TraceRoots.ev cs)
+'TraceRoots.continuous_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.seven_equation (x : ℝ) : TraceRoots.ev TraceRoots.q7 x = x ^ 7 - 7 * x ^ 5 + 14 * x ^ 3 - 8 * x - 1
+'TraceRoots.seven_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.lehmer_equation (x : ℝ) : TraceRoots.ev TraceRoots.qL x = x ^ 5 + x ^ 4 - 5 * x ^ 3 - 5 * x ^ 2 + 4 * x + 3
+'TraceRoots.lehmer_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.quotient_seven (a b c d e x : ℝ) :
+  TraceRoots.ev (TraceRoots.reduced TraceRoots.q7 a b c d e) x =
+    (x + (a + b + c + d + e) / 2) ^ 2 + TraceRoots.betaSq a b c d e
+'TraceRoots.quotient_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.quotient_lehmer (a b c d e x : ℝ) : TraceRoots.ev (TraceRoots.reduced TraceRoots.qL a b c d e) x = 1
+'TraceRoots.quotient_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.root_Ioo (cs : List ℝ) (l u : ℝ) (h : l ≤ u) (hs : TraceRoots.ev cs l * TraceRoots.ev cs u < 0) :
+  ∃ x ∈ Set.Ioo l u, TraceRoots.ev cs x = 0
+'TraceRoots.root_Ioo' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.trace_seven :
+  ∃ a b c d e,
+    a < b ∧
+      b < c ∧
+        c < d ∧
+          d < 0 ∧
+            20192 / 10000 < e ∧
+              1 / 100 < TraceRoots.betaSq a b c d e ∧
+                ∀ (x : ℝ),
+                  TraceRoots.ev TraceRoots.q7 x =
+                    (x - a) * (x - b) * (x - c) * (x - d) * (x - e) *
+                      ((x + (a + b + c + d + e) / 2) ^ 2 + TraceRoots.betaSq a b c d e)
+'TraceRoots.trace_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.trace_lehmer :
+  ∃ a b c d e,
+    -2 < a ∧
+      a < b ∧
+        b < c ∧
+          c < d ∧
+            d < 1 ∧
+              2 < e ∧
+                e < 59 / 50 + 50 / 59 ∧
+                  ∀ (x : ℝ), TraceRoots.ev TraceRoots.qL x = (x - a) * (x - b) * (x - c) * (x - d) * (x - e)
+'TraceRoots.trace_lehmer' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.exp_sixth : 59 / 50 < Real.exp (1 / 6)
+'TraceRoots.exp_sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+TraceRoots.below_six (n : ℕ) (hn : 2 ≤ n) (hu : n < 6) :
+  ∃ x ∈ Set.Ioo (59 / 50) 2, x ^ (2 * n) - x ^ (n + 1) - x ^ n - x ^ (n - 1) + 1 = 0
+'TraceRoots.below_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.log_cost (n : ℕ) (hn : 2 ≤ n) :
+  (NewtonTrace.family n).logMahlerMeasure = (Multiset.map (fun z => Real.log ‖z‖) (RootEnergy.outside n)).sum
+'MeasureLT.log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.root_lower {p : Polynomial ℂ} (hm : p.Monic) {z : ℂ} (hz : z ∈ p.roots) : ‖z‖ ≤ p.mahlerMeasure
+'MeasureLT.root_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.small (n : ℕ) (hn : 2 ≤ n) (hu : n < 6) : 59 / 50 < (NewtonTrace.family n).mahlerMeasure
+'MeasureLT.small' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.from_cost (n : ℕ) (hn : 2 ≤ n)
+  (h : 1 / 6 < (Multiset.map (fun z => Real.log ‖z‖) (RootEnergy.outside n)).sum) :
+  59 / 50 < (NewtonTrace.family n).mahlerMeasure
+'MeasureLT.from_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLT.measure (s : ℂ) : ∃ z, 1 ≤ ‖z‖ ∧ z + z⁻¹ = s ∧ (QuadLT.Q s).mahlerMeasure = ‖z‖
+'QuadLT.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLT.ge (s : ℂ) : 1 ≤ (QuadLT.Q s).mahlerMeasure
+'QuadLT.ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLT.im_formula (z : ℂ) (hz : 1 ≤ ‖z‖) : |(z + z⁻¹).im| = |z.im| * ((‖z‖ ^ 2 - 1) / ‖z‖ ^ 2)
+'QuadLT.im_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLT.real_out (s : ℝ) (h : 1 < (QuadLT.Q ↑s).mahlerMeasure) :
+  |s| = (QuadLT.Q ↑s).mahlerMeasure + (QuadLT.Q ↑s).mahlerMeasure⁻¹
+'QuadLT.real_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLT.circle (s : ℝ) (hl : -2 ≤ s) (hu : s ≤ 2) : (QuadLT.Q ↑s).mahlerMeasure = 1
+'QuadLT.circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLT.positive (s : ℝ) (hs : 2 < s) :
+  1 < (QuadLT.Q ↑s).mahlerMeasure ∧ s = (QuadLT.Q ↑s).mahlerMeasure + (QuadLT.Q ↑s).mahlerMeasure⁻¹
+'QuadLT.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+QuadLT.nonreal (s : ℂ) (hs : 1 / 10 < |s.im|) : 21 / 20 < (QuadLT.Q s).mahlerMeasure
+'QuadLT.nonreal' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.on_reals (p q : Polynomial ℂ) (h : ∀ (x : ℝ), x ≠ 0 → Polynomial.eval (↑x) p = Polynomial.eval (↑x) q)
+  (h0 : Polynomial.eval 0 p = Polynomial.eval 0 q) : p = q
+'LiftLT.on_reals' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.lifted (x : ℝ) (hx : x ≠ 0) (s : ℂ) : Polynomial.eval (↑x) (QuadLT.Q s) = ↑x * (↑(x + x⁻¹) - s)
+'LiftLT.lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.eval6 (x : ℝ) (hx : x ≠ 0) :
+  Polynomial.eval (↑x) (NewtonTrace.family 6) = ↑x ^ 6 * (↑(x + x⁻¹) - 1) * ↑(TraceRoots.ev TraceRoots.qL (x + x⁻¹))
+'LiftLT.eval6' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.eval7 (x : ℝ) (hx : x ≠ 0) :
+  Polynomial.eval (↑x) (NewtonTrace.family 7) = ↑x ^ 7 * ↑(TraceRoots.ev TraceRoots.q7 (x + x⁻¹))
+'LiftLT.eval7' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.factor6 : NewtonTrace.family 6 = QuadLT.Q 1 * LiftLT.L
+'LiftLT.factor6' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.six :
+  1 < LiftLT.lambdaL ∧
+    LiftLT.lambdaL < 59 / 50 ∧
+      (NewtonTrace.family 6).mahlerMeasure = LiftLT.lambdaL ∧ Polynomial.eval (↑LiftLT.lambdaL) LiftLT.L = 0
+'LiftLT.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.pairprod (x u v : ℝ) : (↑x - LiftLT.nonreal u v) * (↑x - LiftLT.nonreal u (-v)) = ↑((x - u) ^ 2 + v ^ 2)
+'LiftLT.pairprod' depends on axioms: [propext, Classical.choice, Quot.sound]
+LiftLT.seven : 59 / 50 < (NewtonTrace.family 7).mahlerMeasure
+'LiftLT.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compress.half {ι : Type} {P : Matrix ι ι ℂ} (h : (P + P).PosSemidef) : P.PosSemidef
+'Compress.half' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compress.project {ι κ J : Type} [Fintype ι] [Fintype κ] [Fintype J] [DecidableEq ι] (V : Matrix ι κ ℂ)
+  (B : Matrix κ J ℂ) (G : Matrix κ κ ℂ) (E : Matrix ι ι ℂ) (ho : V * V.conjTranspose = 1)
+  (hev : V * G = -(E * V + E * V)) (hp : (G + (B * B.conjTranspose + B * B.conjTranspose)).PosSemidef) :
+  (V * B * (V * B).conjTranspose - E).PosSemidef
+'Compress.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compress.contraction {ι κ J : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (V : Matrix ι κ ℂ)
+  (B : Matrix κ J ℂ) (ho : V * V.conjTranspose = 1) (j : J) :
+  ∑ i, Complex.normSq ((V * B) i j) ≤ ∑ i, Complex.normSq (B i j)
+'Compress.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compress.enumerate {α : Type} [AddCommMonoid α] (l : List ℂ) (f : ℂ → α) : (Multiset.map f ↑l).sum = ∑ i, f (l.get i)
+'Compress.enumerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compress.as_matrix {κ : Type} (l : List ℂ) (v : ℂ → κ → ℂ) :
+  RootEnergy.mass (↑l) v = Compress.columns l v * (Compress.columns l v).conjTranspose
+'Compress.as_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+Compress.spectral {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ] (n : ℕ) (hn : 2 ≤ n)
+  (v : ℂ → κ → ℂ) (w : ℂ → ℝ) (hw : ∀ (z : ℂ), w z ≠ 0) (V : Matrix ι κ ℂ) (η : ι → ℝ) (A D : ℝ) (ha : 0 < A)
+  (hd : 0 < D) (he : ∀ (i : ι), 0 < η i) (ho : V * V.conjTranspose = 1)
+  (hev :
+    have E := Matrix.diagonal fun i => ↑(η i);
+    V * RootEnergy.gram n v = -(E * V + E * V))
+  (bound : ∀ (z : ℂ), 1 < ‖z‖ → √(∑ i, Complex.normSq (RootEnergy.diff v w z i)) ≤ A * Real.sinh (D * Real.log ‖z‖)) :
+  ∑ i, Spectral.price A D (η i) ≤ (Multiset.map (fun z => Real.log ‖z‖) (RootEnergy.outside n)).sum
+'Compress.spectral' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.inv_roots (n : ℕ) (hn : 2 ≤ n) :
+  Multiset.map (fun z => z⁻¹) (NewtonTrace.family n).roots = (NewtonTrace.family n).roots
+'Band.inv_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.to_ps (s : Multiset ℂ) (k : ℕ) : Band.p s k = NewtonTrace.ps s.toList k
+'Band.to_ps' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.moment (n d : ℕ) (hn : 5 ≤ n) (hd : d ≤ n - 3) :
+  2 * Band.p (NewtonTrace.family n).roots d - Band.p (NewtonTrace.family n).roots (n + d) -
+      Band.p (NewtonTrace.family n).roots (n - d) =
+    Band.val n d
+'Band.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.formula (z : ℂ) (hz : z ≠ 0) (n i j : ℕ) (hi : j ≤ i) (hd : i - j ≤ n) :
+  z ^ i * (1 - z ^ n) * (z⁻¹ ^ j * (1 - z⁻¹ ^ n)) = 2 * z ^ (i - j) - z ^ (n + (i - j)) - z⁻¹ ^ (n - (i - j))
+'Band.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.gram_apply {ι : Type} (n : ℕ) (v : ℂ → ι → ℂ) (i j : ι) :
+  RootEnergy.gram n v i j =
+    (Multiset.map (fun z => v z i * star (v (RootEnergy.flip z) j)) (NewtonTrace.family n).roots).sum
+'Band.gram_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.tri (n : ℕ) (hn : 5 ≤ n) (i j : Fin (n - 2)) (hi : ↑j ≤ ↑i) :
+  RootEnergy.gram n (Band.h n) i j = Band.val n (↑i - ↑j)
+'Band.tri' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.symmetry (n : ℕ) (hn : 5 ≤ n) (i j : Fin (n - 2)) :
+  RootEnergy.gram n (Band.h n) i j = RootEnergy.gram n (Band.h n) j i
+'Band.symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+Band.gram_eq (n : ℕ) (hn : 5 ≤ n) : RootEnergy.gram n (Band.h n) = Band.mat n
+'Band.gram_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.exact_norm (D : ℝ) (z : ℂ) (hz : 1 < ‖z‖) (j : ℕ) : ‖Radial.part D z j‖ = |Real.sinh ((↑j - D) * Real.log ‖z‖)|
+'Radial.exact_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.contracted (D t v : ℝ) (hd : 0 < D) (ht : 0 ≤ t) (hv : |v| ≤ D) :
+  |Real.sinh (v * t)| ≤ |v| / D * Real.sinh (D * t)
+'Radial.contracted' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.coord (n : ℕ) (hn : 5 ≤ n) (z : ℂ) (hz : 1 < ‖z‖) (i : Fin (n - 2)) :
+  have D := ↑n - 3 / 2;
+  ‖RootEnergy.diff (Band.h n) (Radial.weight D) z i‖ ≤ ↑n / D * Real.sinh (D * Real.log ‖z‖)
+'Radial.coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+Radial.column (m : ℕ) (hm : 7 ≤ m) (z : ℂ) (hz : 1 < ‖z‖) :
+  √(∑ i, Complex.normSq (RootEnergy.diff (Band.h (m + 1)) (Radial.weight (↑m - 1 / 2)) z i)) ≤
+    Spectral.amp ↑m * Real.sinh ((↑m - 1 / 2) * Real.log ‖z‖)
+'Radial.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sines.eval_sum (m : ℕ) (g : ℕ → ℂ) (g0 : g 0 = 0) (gm : g m = 0) (j : Sines.J m) :
+  ∑ k, g (↑k + 1) * Band.val (m + 1) (↑k - ↑j + (↑j - ↑k)) = 2 * (↑m + 1) * (g (↑j + 1) - g ↑j - g (↑j + 2))
+'Sines.eval_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sines.action (m : ℕ) (hm : 7 ≤ m) : Sines.V m * Band.mat (m + 1) = -(Sines.E m * Sines.V m + Sines.E m * Sines.V m)
+'Sines.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sines.unit_row (m : ℕ) (hm : 7 ≤ m) (i : Sines.I m) : (Sines.V m * (Sines.V m).conjTranspose) i i = 1
+'Sines.unit_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sines.inj (m : ℕ) (hm : 7 ≤ m) : Function.Injective (Sines.eta m)
+'Sines.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sines.orth (m : ℕ) (hm : 7 ≤ m) : Sines.V m * (Sines.V m).conjTranspose = 1
+'Sines.orth' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.large_log (m : ℕ) (hm : 7 ≤ m) : 1 / 6 < (NewtonTrace.family (m + 1)).logMahlerMeasure
+'MeasureLT.large_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.large (n : ℕ) (hn : 8 ≤ n) : 59 / 50 < (NewtonTrace.family n).mahlerMeasure
+'MeasureLT.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTMinimum.lehmer_number :
+  1 < LiftLT.lambdaL ∧
+    LiftLT.lambdaL < 59 / 50 ∧
+      Polynomial.eval (↑LiftLT.lambdaL) LiftLT.L = 0 ∧ ∀ (z : ℂ), Polynomial.eval z LiftLT.L = 0 → ‖z‖ ≤ LiftLT.lambdaL
+'LTMinimum.lehmer_number' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTMinimum.gap (n : ℕ) (hn : 2 ≤ n) (hne : n ≠ 6) : 59 / 50 < (NewtonTrace.family n).mahlerMeasure
+'LTMinimum.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTMinimum.minimum (n : ℕ) (hn : 2 ≤ n) :
+  LiftLT.lambdaL ≤ (NewtonTrace.family n).mahlerMeasure ∧
+    ((NewtonTrace.family n).mahlerMeasure = LiftLT.lambdaL ↔ n = 6)
+'LTMinimum.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTMinimum.explicit (n : ℕ) (hn : 2 ≤ n) :
+  have F := Polynomial.X ^ (2 * n) - Polynomial.X ^ (n + 1) - Polynomial.X ^ n - Polynomial.X ^ (n - 1) + 1;
+  have P :=
+    Polynomial.X ^ 10 + Polynomial.X ^ 9 - Polynomial.X ^ 7 - Polynomial.X ^ 6 - Polynomial.X ^ 5 - Polynomial.X ^ 4 -
+          Polynomial.X ^ 3 +
+        Polynomial.X +
+      1;
+  P.mahlerMeasure ≤ F.mahlerMeasure ∧ (F.mahlerMeasure = P.mahlerMeasure ↔ n = 6)
+'LTMinimum.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.init_formula (n : ℕ) (h : 2 ≤ n) : n - 2 + 2 = n
+'Graeffe.init_formula' depends on axioms: [propext]
+Graeffe.h_add (x : Polynomial ℂ) (l r : List ℤ) :
+  Graeffe.horner x (Graeffe.addL l r) = Graeffe.horner x l + Graeffe.horner x r
+'Graeffe.h_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_scale (x : Polynomial ℂ) (a : ℤ) (l : List ℤ) :
+  Graeffe.horner x (List.map (fun x => a * x) l) = Polynomial.C ↑a * Graeffe.horner x l
+'Graeffe.h_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_mul (x : Polynomial ℂ) (l r : List ℤ) :
+  Graeffe.horner x (Graeffe.mulL l r) = Graeffe.horner x l * Graeffe.horner x r
+'Graeffe.h_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_split (x : Polynomial ℂ) (l : List ℤ) :
+  Graeffe.horner x l = Graeffe.horner (x ^ 2) (Graeffe.splitL l).1 + x * Graeffe.horner (x ^ 2) (Graeffe.splitL l).2
+'Graeffe.h_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_step (x : Polynomial ℂ) (l : List ℤ) :
+  Graeffe.horner (x ^ 2) (Graeffe.stepL l) = Graeffe.horner x l * Graeffe.horner (-x) l
+'Graeffe.h_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_comp (x : Polynomial ℂ) (l : List ℤ) : (Graeffe.horner Polynomial.X l).comp x = Graeffe.horner x l
+'Graeffe.h_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.zeros (n : ℕ) (l : List ℤ) :
+  Graeffe.horner Polynomial.X (List.replicate n 0 ++ l) = Polynomial.X ^ n * Graeffe.horner Polynomial.X l
+'Graeffe.zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_start (n : ℕ) (hn : 2 ≤ n) : Graeffe.horner Polynomial.X (Graeffe.initL n) = NewtonTrace.family n
+'Graeffe.h_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.invariant (x : Polynomial ℂ) (h : ∀ (z : ℂ), (x - Polynomial.C z).mahlerMeasure = max 1 ‖z‖)
+  (p : Polynomial ℂ) : (p.comp x).mahlerMeasure = p.mahlerMeasure
+'Graeffe.invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.square_sub (z : ℂ) : (Polynomial.X ^ 2 - Polynomial.C z).mahlerMeasure = max 1 ‖z‖
+'Graeffe.square_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.minus_sub (z : ℂ) : (-Polynomial.X - Polynomial.C z).mahlerMeasure = max 1 ‖z‖
+'Graeffe.minus_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.step_measure (l : List ℤ) :
+  (Graeffe.horner Polynomial.X (Graeffe.stepL l)).mahlerMeasure = (Graeffe.horner Polynomial.X l).mahlerMeasure ^ 2
+'Graeffe.step_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.iter_measure (k : ℕ) (l : List ℤ) :
+  (Graeffe.horner Polynomial.X (Graeffe.iterL k l)).mahlerMeasure =
+    (Graeffe.horner Polynomial.X l).mahlerMeasure ^ 2 ^ k
+'Graeffe.iter_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.beyond (l : List ℤ) (i : ℕ) (hi : l.length ≤ i) : (Graeffe.horner Polynomial.X l).coeff i = 0
+'Graeffe.beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_degree (l : List ℤ) : (Graeffe.horner Polynomial.X l).natDegree ≤ l.length
+'Graeffe.h_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_range (l : List ℤ) :
+  ↑(Graeffe.heightL l) = ∑ i ∈ Finset.range l.length, ‖(Graeffe.horner Polynomial.X l).coeff i‖
+'Graeffe.h_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.h_total (l : List ℤ) : ↑(Graeffe.heightL l) = (Graeffe.horner Polynomial.X l).sum fun x z => ‖z‖
+'Graeffe.h_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.sandwich (l : List ℤ) :
+  (Graeffe.horner Polynomial.X l).mahlerMeasure ≤ ↑(Graeffe.heightL l) ∧
+    ↑(Graeffe.heightL l) ≤ 2 ^ l.length * (Graeffe.horner Polynomial.X l).mahlerMeasure
+'Graeffe.sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.lower {n k a b : ℕ} (hn : 2 ≤ n) (hb : 0 < b) (h : Graeffe.lowCheck n k a b) :
+  ↑a / ↑b < (NewtonTrace.family n).mahlerMeasure
+'Graeffe.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.upper {n k a b : ℕ} (hn : 2 ≤ n) (hb : 0 < b) (h : Graeffe.highCheck n k a b) :
+  (NewtonTrace.family n).mahlerMeasure < ↑a / ↑b
+'Graeffe.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.c2 : Graeffe.lowCheck 2 3 12501 10000
+'Graeffe.c2' does not depend on any axioms
+Graeffe.c3 : Graeffe.lowCheck 3 6 12501 10000
+'Graeffe.c3' does not depend on any axioms
+Graeffe.c4 : Graeffe.lowCheck 4 7 12501 10000
+'Graeffe.c4' does not depend on any axioms
+Graeffe.c5 : Graeffe.lowCheck 5 10 121 100
+'Graeffe.c5' does not depend on any axioms
+Graeffe.h5 : Graeffe.highCheck 5 10 122 100
+'Graeffe.h5' does not depend on any axioms
+Graeffe.c7 : Graeffe.lowCheck 7 8 12501 10000
+'Graeffe.c7' does not depend on any axioms
+Graeffe.c8 : Graeffe.lowCheck 8 7 12501 10000
+'Graeffe.c8' does not depend on any axioms
+Graeffe.c9 : Graeffe.lowCheck 9 8 12501 10000
+'Graeffe.c9' does not depend on any axioms
+Graeffe.c10 : Graeffe.lowCheck 10 9 12501 10000
+'Graeffe.c10' does not depend on any axioms
+Graeffe.c11 : Graeffe.lowCheck 11 11 12501 10000
+'Graeffe.c11' does not depend on any axioms
+Graeffe.c12 : Graeffe.lowCheck 12 12 124 100
+'Graeffe.c12' does not depend on any axioms
+Graeffe.h12 : Graeffe.highCheck 12 12 125 100
+'Graeffe.h12' does not depend on any axioms
+Graeffe.c13 : Graeffe.lowCheck 13 9 12501 10000
+'Graeffe.c13' does not depend on any axioms
+Graeffe.c14 : Graeffe.lowCheck 14 9 12501 10000
+'Graeffe.c14' does not depend on any axioms
+Graeffe.c15 : Graeffe.lowCheck 15 9 12501 10000
+'Graeffe.c15' does not depend on any axioms
+Graeffe.c16 : Graeffe.lowCheck 16 10 12501 10000
+'Graeffe.c16' does not depend on any axioms
+Graeffe.c17 : Graeffe.lowCheck 17 10 12501 10000
+'Graeffe.c17' does not depend on any axioms
+Graeffe.c18 : Graeffe.lowCheck 18 11 12501 10000
+'Graeffe.c18' does not depend on any axioms
+Graeffe.c19 : Graeffe.lowCheck 19 10 12501 10000
+'Graeffe.c19' does not depend on any axioms
+Graeffe.c20 : Graeffe.lowCheck 20 10 12501 10000
+'Graeffe.c20' does not depend on any axioms
+Graeffe.c21 : Graeffe.lowCheck 21 10 12501 10000
+'Graeffe.c21' does not depend on any axioms
+Graeffe.c22 : Graeffe.lowCheck 22 10 12501 10000
+'Graeffe.c22' does not depend on any axioms
+Graeffe.c23 : Graeffe.lowCheck 23 11 12501 10000
+'Graeffe.c23' does not depend on any axioms
+Graeffe.c24 : Graeffe.lowCheck 24 11 12501 10000
+'Graeffe.c24' does not depend on any axioms
+Graeffe.c25 : Graeffe.lowCheck 25 10 12501 10000
+'Graeffe.c25' does not depend on any axioms
+Graeffe.c26 : Graeffe.lowCheck 26 10 12501 10000
+'Graeffe.c26' does not depend on any axioms
+Graeffe.c27 : Graeffe.lowCheck 27 10 12501 10000
+'Graeffe.c27' does not depend on any axioms
+Graeffe.c28 : Graeffe.lowCheck 28 11 12501 10000
+'Graeffe.c28' does not depend on any axioms
+Graeffe.c29 : Graeffe.lowCheck 29 11 12501 10000
+'Graeffe.c29' does not depend on any axioms
+Graeffe.c30 : Graeffe.lowCheck 30 11 12501 10000
+'Graeffe.c30' does not depend on any axioms
+Graeffe.c31 : Graeffe.lowCheck 31 11 12501 10000
+'Graeffe.c31' does not depend on any axioms
+Graeffe.c32 : Graeffe.lowCheck 32 11 12501 10000
+'Graeffe.c32' does not depend on any axioms
+Graeffe.c33 : Graeffe.lowCheck 33 11 12501 10000
+'Graeffe.c33' does not depend on any axioms
+Graeffe.c34 : Graeffe.lowCheck 34 11 12501 10000
+'Graeffe.c34' does not depend on any axioms
+Graeffe.c35 : Graeffe.lowCheck 35 11 12501 10000
+'Graeffe.c35' does not depend on any axioms
+Graeffe.c36 : Graeffe.lowCheck 36 11 12501 10000
+'Graeffe.c36' does not depend on any axioms
+Graeffe.c37 : Graeffe.lowCheck 37 11 12501 10000
+'Graeffe.c37' does not depend on any axioms
+Graeffe.c38 : Graeffe.lowCheck 38 11 12501 10000
+'Graeffe.c38' does not depend on any axioms
+Graeffe.c39 : Graeffe.lowCheck 39 11 12501 10000
+'Graeffe.c39' does not depend on any axioms
+Graeffe.c40 : Graeffe.lowCheck 40 11 12501 10000
+'Graeffe.c40' does not depend on any axioms
+Graeffe.c41 : Graeffe.lowCheck 41 11 12501 10000
+'Graeffe.c41' does not depend on any axioms
+Graeffe.c42 : Graeffe.lowCheck 42 11 12501 10000
+'Graeffe.c42' does not depend on any axioms
+Graeffe.c43 : Graeffe.lowCheck 43 11 12501 10000
+'Graeffe.c43' does not depend on any axioms
+Graeffe.five : 121 / 100 < (NewtonTrace.family 5).mahlerMeasure ∧ (NewtonTrace.family 5).mahlerMeasure < 122 / 100
+'Graeffe.five' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.twelve : 124 / 100 < (NewtonTrace.family 12).mahlerMeasure ∧ (NewtonTrace.family 12).mahlerMeasure < 125 / 100
+'Graeffe.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+Graeffe.finite_gap (n : ℕ) (hn : 2 ≤ n) (hu : n < 44) (a : n ≠ 5) (b : n ≠ 6) (c : n ≠ 12) :
+  12501 / 10000 < (NewtonTrace.family n).mahlerMeasure
+'Graeffe.finite_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.growS_ok (x : ℝ) (v : ℕ × ℕ) (h : Dbl.bound v (Real.sinh x ^ 2)) : Dbl.bound (Dbl.growS v) (Real.sinh (2 * x) ^ 2)
+'Dbl.growS_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.growC_ok (x : ℝ) (v : ℕ × ℕ) (h : Dbl.bound v (Dbl.defect x)) : Dbl.bound (Dbl.growC v) (Dbl.defect (2 * x))
+'Dbl.growC_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grow_iter (g : ℕ × ℕ → ℕ × ℕ) (f : ℝ → ℝ)
+  (step : ∀ (x : ℝ) (v : ℕ × ℕ), Dbl.bound v (f x) → Dbl.bound (g v) (f (2 * x))) (k : ℕ) (x : ℝ) (v : ℕ × ℕ)
+  (h : Dbl.bound v (f x)) : Dbl.bound (g^[k] v) (f (2 ^ k * x))
+'Dbl.grow_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.sinh_upper (x : ℝ) (h : 0 ≤ x) : Real.sinh x ≤ x * Real.cosh x
+'Dbl.sinh_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.startS (a b : ℕ) (h : a < b) : Dbl.bound (a ^ 2, b ^ 2 - a ^ 2) (Real.sinh (↑a / ↑b) ^ 2)
+'Dbl.startS' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.startC (a b : ℕ) (x : ℝ) (hp : 0 < ↑b) (h : 0 ≤ x) (le : x * ↑b ≤ ↑a) : Dbl.bound (a ^ 2, b ^ 2) (Dbl.defect x)
+'Dbl.startC' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.cert (m r a : ℕ) (hm : 0 < m) (hr : 3 * r < m) (hc : Dbl.coeffOK m r a = true) : ↑a / 1000000 ≤ Dbl.funG (↑r / ↑m)
+'Dbl.cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.row (chk : ℕ → ℕ → ℕ → Bool)
+  (ok : ∀ (m r a : ℕ), 0 < m → 3 * r < m → chk m r a = true → ↑a / 1000000 ≤ Dbl.funG (↑r / ↑m)) (m : ℕ) (l : List ℕ)
+  (hm : 0 < m) (hr : l.length ≤ (m - 1) / 3) (hc : Dbl.rowOK chk m l = true) :
+  ↑l.sum / 1000000 ≤ ∑ i ∈ Finset.range l.length, Dbl.funG ((↑i + 1) / ↑m)
+'Dbl.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.by_row {m t : ℕ} (hm : 0 < m) (l : List ℕ) (h : Dbl.valid m t l = true) : ↑t / 1000000 * ↑m < Dbl.total m
+'Dbl.by_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_43 : 223250 / 1000000 * ↑43 < Dbl.total 43
+'Dbl.grid_43' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_44 : 223250 / 1000000 * ↑44 < Dbl.total 44
+'Dbl.grid_44' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_45 : 223250 / 1000000 * ↑45 < Dbl.total 45
+'Dbl.grid_45' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_46 : 223250 / 1000000 * ↑46 < Dbl.total 46
+'Dbl.grid_46' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_47 : 223250 / 1000000 * ↑47 < Dbl.total 47
+'Dbl.grid_47' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_48 : 223250 / 1000000 * ↑48 < Dbl.total 48
+'Dbl.grid_48' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_49 : 223250 / 1000000 * ↑49 < Dbl.total 49
+'Dbl.grid_49' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_50 : 223250 / 1000000 * ↑50 < Dbl.total 50
+'Dbl.grid_50' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_51 : 223250 / 1000000 * ↑51 < Dbl.total 51
+'Dbl.grid_51' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_52 : 223250 / 1000000 * ↑52 < Dbl.total 52
+'Dbl.grid_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_53 : 223250 / 1000000 * ↑53 < Dbl.total 53
+'Dbl.grid_53' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_54 : 223250 / 1000000 * ↑54 < Dbl.total 54
+'Dbl.grid_54' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_55 : 223250 / 1000000 * ↑55 < Dbl.total 55
+'Dbl.grid_55' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_56 : 223250 / 1000000 * ↑56 < Dbl.total 56
+'Dbl.grid_56' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_57 : 223250 / 1000000 * ↑57 < Dbl.total 57
+'Dbl.grid_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_58 : 223250 / 1000000 * ↑58 < Dbl.total 58
+'Dbl.grid_58' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_59 : 223250 / 1000000 * ↑59 < Dbl.total 59
+'Dbl.grid_59' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_60 : 223250 / 1000000 * ↑60 < Dbl.total 60
+'Dbl.grid_60' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_61 : 223250 / 1000000 * ↑61 < Dbl.total 61
+'Dbl.grid_61' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_62 : 223250 / 1000000 * ↑62 < Dbl.total 62
+'Dbl.grid_62' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_63 : 223250 / 1000000 * ↑63 < Dbl.total 63
+'Dbl.grid_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_64 : 223250 / 1000000 * ↑64 < Dbl.total 64
+'Dbl.grid_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_65 : 223250 / 1000000 * ↑65 < Dbl.total 65
+'Dbl.grid_65' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_66 : 223250 / 1000000 * ↑66 < Dbl.total 66
+'Dbl.grid_66' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_67 : 223250 / 1000000 * ↑67 < Dbl.total 67
+'Dbl.grid_67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_68 : 223250 / 1000000 * ↑68 < Dbl.total 68
+'Dbl.grid_68' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_69 : 223250 / 1000000 * ↑69 < Dbl.total 69
+'Dbl.grid_69' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_70 : 223250 / 1000000 * ↑70 < Dbl.total 70
+'Dbl.grid_70' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_71 : 223250 / 1000000 * ↑71 < Dbl.total 71
+'Dbl.grid_71' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_72 : 223250 / 1000000 * ↑72 < Dbl.total 72
+'Dbl.grid_72' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_73 : 223250 / 1000000 * ↑73 < Dbl.total 73
+'Dbl.grid_73' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_74 : 223250 / 1000000 * ↑74 < Dbl.total 74
+'Dbl.grid_74' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_75 : 223250 / 1000000 * ↑75 < Dbl.total 75
+'Dbl.grid_75' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_76 : 223250 / 1000000 * ↑76 < Dbl.total 76
+'Dbl.grid_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_77 : 223250 / 1000000 * ↑77 < Dbl.total 77
+'Dbl.grid_77' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_78 : 223250 / 1000000 * ↑78 < Dbl.total 78
+'Dbl.grid_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_79 : 223250 / 1000000 * ↑79 < Dbl.total 79
+'Dbl.grid_79' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_80 : 223250 / 1000000 * ↑80 < Dbl.total 80
+'Dbl.grid_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_81 : 223250 / 1000000 * ↑81 < Dbl.total 81
+'Dbl.grid_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_82 : 223250 / 1000000 * ↑82 < Dbl.total 82
+'Dbl.grid_82' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_83 : 223250 / 1000000 * ↑83 < Dbl.total 83
+'Dbl.grid_83' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_84 : 223250 / 1000000 * ↑84 < Dbl.total 84
+'Dbl.grid_84' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_85 : 223250 / 1000000 * ↑85 < Dbl.total 85
+'Dbl.grid_85' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_86 : 223250 / 1000000 * ↑86 < Dbl.total 86
+'Dbl.grid_86' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_87 : 223250 / 1000000 * ↑87 < Dbl.total 87
+'Dbl.grid_87' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_88 : 223250 / 1000000 * ↑88 < Dbl.total 88
+'Dbl.grid_88' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_89 : 223250 / 1000000 * ↑89 < Dbl.total 89
+'Dbl.grid_89' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_90 : 223250 / 1000000 * ↑90 < Dbl.total 90
+'Dbl.grid_90' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_91 : 223250 / 1000000 * ↑91 < Dbl.total 91
+'Dbl.grid_91' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_92 : 223250 / 1000000 * ↑92 < Dbl.total 92
+'Dbl.grid_92' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_93 : 223250 / 1000000 * ↑93 < Dbl.total 93
+'Dbl.grid_93' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_94 : 223250 / 1000000 * ↑94 < Dbl.total 94
+'Dbl.grid_94' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_95 : 223250 / 1000000 * ↑95 < Dbl.total 95
+'Dbl.grid_95' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_96 : 223250 / 1000000 * ↑96 < Dbl.total 96
+'Dbl.grid_96' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_97 : 223250 / 1000000 * ↑97 < Dbl.total 97
+'Dbl.grid_97' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_98 : 223250 / 1000000 * ↑98 < Dbl.total 98
+'Dbl.grid_98' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_99 : 223250 / 1000000 * ↑99 < Dbl.total 99
+'Dbl.grid_99' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.grid_384 : 233300 / 1000000 * ↑384 < Dbl.total 384
+'Dbl.grid_384' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.middle (m : ℕ) (hl : 43 ≤ m) (hh : m < 100) : 223250 / 1000000 * ↑m < Dbl.total m
+'Dbl.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.monoG {x y : ℝ} (hx : 0 ≤ x) (le : x ≤ y) : Dbl.funG y ≤ Dbl.funG x
+'Dbl.monoG' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.step_sum (b : ℕ) (hb : 0 < b) (n : ℕ) (f : ℕ → ℝ) :
+  ∑ i ∈ Finset.range (n * b), f (i / b) = ↑b * ∑ j ∈ Finset.range n, f j
+'Dbl.step_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.padded (m : ℕ) (hm : 0 < m) (k : ℕ) (h : (m - 1) / 3 ≤ k) :
+  ∑ j ∈ Finset.range k, Dbl.funG ((↑j + 1) / ↑m) = Dbl.total m
+'Dbl.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.left_grid (m : ℕ) (hm : 0 < m) : ∑ i ∈ Finset.range m, Dbl.funG (↑i / ↑m) ≤ Dbl.total m + 1
+'Dbl.left_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.compare_grid (m b : ℕ) (hm : 0 < m) (hb : 0 < b) : ↑m * Dbl.total b ≤ ↑b * (Dbl.total m + 1)
+'Dbl.compare_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.spectrum (m : ℕ) (hm : 7 ≤ m) :
+  ∑ i ∈ Finset.range ((m - 1) / 3), Spectral.spectralTerm (↑m) (↑i + 1) ≤ (NewtonTrace.family (m + 1)).logMahlerMeasure
+'MeasureLT.spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.price_uniform (m r : ℝ) (hm : 2 ≤ m) :
+  Real.arsinh √(2 * Real.cos (r * Real.pi / m) - 1) ≤ m * Spectral.spectralTerm m r
+'MeasureLT.price_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+MeasureLT.from_sharp_log (n : ℕ) (hn : 2 ≤ n) (h : 223250 / 1000000 < (NewtonTrace.family n).logMahlerMeasure) :
+  12501 / 10000 < (NewtonTrace.family n).mahlerMeasure
+'MeasureLT.from_sharp_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.uniform (m : ℕ) (hm : 43 ≤ m) : 223250 / 1000000 * ↑m < Dbl.total m
+'Dbl.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.spectral_sharp (m : ℕ) (hm : 43 ≤ m) :
+  223250 / 1000000 < ∑ i ∈ Finset.range ((m - 1) / 3), Spectral.spectralTerm (↑m) (↑i + 1)
+'Dbl.spectral_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dbl.all_large (n : ℕ) (hn : 44 ≤ n) : 12501 / 10000 < (NewtonTrace.family n).mahlerMeasure
+'Dbl.all_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTThree.excluded (n : ℕ) (hn : 2 ≤ n) (a : n ≠ 5) (b : n ≠ 6) (c : n ≠ 12) :
+  12501 / 10000 < (NewtonTrace.family n).mahlerMeasure
+'LTThree.excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTThree.order :
+  (NewtonTrace.family 6).mahlerMeasure < (NewtonTrace.family 5).mahlerMeasure ∧
+    (NewtonTrace.family 5).mahlerMeasure < (NewtonTrace.family 12).mahlerMeasure ∧
+      (NewtonTrace.family 12).mahlerMeasure < 5 / 4
+'LTThree.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTThree.classify (n : ℕ) (hn : 2 ≤ n) : (NewtonTrace.family n).mahlerMeasure ≤ 5 / 4 ↔ n ∈ {5, 6, 12}
+'LTThree.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTThree.explicit (n : ℕ) (hn : 2 ≤ n) :
+  (Polynomial.X ^ (2 * n) - Polynomial.X ^ (n + 1) - Polynomial.X ^ n - Polynomial.X ^ (n - 1) + 1).mahlerMeasure ≤
+      5 / 4 ↔
+    n = 5 ∨ n = 6 ∨ n = 12
+'LTThree.explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTThree.exactly_three (n : ℕ) (hn : 2 ≤ n) :
+  ((NewtonTrace.family n).mahlerMeasure = (NewtonTrace.family 6).mahlerMeasure ↔ n = 6) ∧
+    ((NewtonTrace.family n).mahlerMeasure = (NewtonTrace.family 5).mahlerMeasure ↔ n = 5) ∧
+      ((NewtonTrace.family n).mahlerMeasure = (NewtonTrace.family 12).mahlerMeasure ↔ n = 12)
+'LTThree.exactly_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+LTThree.stronger_cut (n : ℕ) (hn : 2 ≤ n) :
+  (NewtonTrace.family n).mahlerMeasure ≤ 12501 / 10000 ↔ n = 5 ∨ n = 6 ∨ n = 12
+'LTThree.stronger_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.slice (H : ℝ → ℝ → ℝ) (b : ℝ) (hc : ∀ (a : ℝ), Continuous fun d => H d a)
+  (ha : ∀ d ∈ Set.Icc 0 b, Continuous (H d)) (hm : ∀ d ∈ Set.Icc 0 b, StrictMonoOn (H d) (Set.Icc 0 2))
+  (hl : ∀ d ∈ Set.Icc 0 b, H d 0 < 0) (hu : ∀ d ∈ Set.Icc 0 b, 0 < H d 2) :
+  ∃ f, ContinuousOn f (Set.Icc 0 b) ∧ ∀ d ∈ Set.Icc 0 b, f d ∈ Set.Ioo 0 2 ∧ H d (f d) = 0
+'Sector.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.endpoints : 3 < Real.cosh 2 ∧ Real.cosh 1 < 2
+'Sector.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.zero_ray (n : ℝ) (hn : 2 ≤ n) : ∃ a ∈ Set.Ioo 0 2, Real.cosh a = 1 / 2 + Real.cosh (a / n)
+'Sector.zero_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.signs (j : ℕ) : Sector.sig j = 1 ∨ Sector.sig j = -1
+'Sector.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.flip (j : ℕ) : Sector.sig (j + 1) = -Sector.sig j
+'Sector.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.right_pos {f : ℝ → ℝ} {a b d : ℝ} (h : a < b) (ha : 0 ≤ f a) (hd : HasDerivAt f d a) (hp : 0 < d) :
+  ∃ t ∈ Set.Ioo a b, 0 < f t
+'Sector.right_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.arc {n c j : ℕ} (hn : 2 ≤ n) (hc : c ≤ 1) (hj : Sector.ell n c ≤ j) (hjn : j < n) :
+  ∃ θ ∈ Set.Ioc (Sector.grid n j) (Sector.grid n (j + 1)), θ ∈ Set.Ioo 0 Real.pi ∧ Sector.g n c θ = 0
+'Sector.arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.count (n c : ℕ) : ℕ
+'Sector.count' does not depend on any axioms
+Sector.ell (n c : ℕ) : ℕ
+'Sector.ell' does not depend on any axioms
+Sector.sig (c : ℕ) : ℝ
+'Sector.sig' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.grid (n j : ℕ) : ℝ
+'Sector.grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.g (n c : ℕ) (θ : ℝ) : ℝ
+'Sector.g' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.ray {n k : ℝ} (hn : 4 ≤ n) (hk : 1 ≤ k) (hkn : 3 * k + 1 ≤ n) :
+  ∃ a θ,
+    a ∈ Set.Ioo 0 2 ∧
+      k * Real.pi < n * θ ∧
+        n * θ < (k + 1) * Real.pi ∧
+          Real.cosh a * Real.cos (n * θ - k * Real.pi) = 1 / 2 + Real.cosh (a / n) * Real.cos θ ∧
+            Real.sinh a * Real.sin (n * θ - k * Real.pi) = Real.sinh (a / n) * Real.sin θ
+'Sector.ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.phase (n k d : ℝ) : ℝ
+'Sector.phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.radial (n k d a : ℝ) : ℝ
+'Sector.radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.original (n : ℕ) : Sector.P n 0 = NewtonTrace.family n
+'Sector.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.lead (n c : ℕ) (hn : 2 ≤ n) : (Sector.P n c).natDegree = 2 * n ∧ (Sector.P n c).Monic
+'Sector.lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.radius (t θ : ℝ) : ‖Sector.point t θ‖ = Real.exp t
+'Sector.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.inject {a b θ φ : ℝ} (h : θ ∈ Set.Ioo (-Real.pi) Real.pi) (g' : φ ∈ Set.Ioo (-Real.pi) Real.pi)
+  (e : Sector.point a θ = Sector.point b φ) : θ = φ
+'Sector.inject' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.trace.mirror {n c : ℕ} {t θ : ℝ} (h : Sector.trace n c t θ) : Sector.trace n c t (-θ)
+'Sector.trace.mirror' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.trace.inner {n c : ℕ} {t θ : ℝ} (h : Sector.trace n c t θ) : Sector.trace n c (-t) θ
+'Sector.trace.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.trace.root {n c : ℕ} {t θ : ℝ} (h : Sector.trace n c t θ) (hn : 2 ≤ n) : Sector.point t θ ∈ (Sector.P n c).roots
+'Sector.trace.root' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.realRay {n : ℕ} (hn : 2 ≤ n) : ∃ t, 0 < t ∧ Sector.trace n 0 t 0
+'Sector.realRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.offRay {n c k : ℕ} (hk : 0 < k) (hkn : 3 * k < n) (he : Sector.sig k = Sector.sig c) :
+  ∃ t θ, 0 < t ∧ θ ∈ Set.Ioo 0 Real.pi ∧ ↑k * Real.pi < ↑n * θ ∧ ↑n * θ < (↑k + 1) * Real.pi ∧ Sector.trace n c t θ
+'Sector.offRay' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.P (n c : ℕ) : Polynomial ℂ
+'Sector.P' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.trace (n c : ℕ) (t θ : ℝ) : Prop
+'Sector.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.point (t θ : ℝ) : ℂ
+'Sector.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.bound {n c m : ℕ} (hn : 2 ≤ n) (B : ℝ → Prop) (t θ : Fin m → ℝ) (hi : Function.Injective θ)
+  (h : ∀ (i : Fin m), θ i ∈ Set.Ioo 0 Real.pi ∧ Sector.trace n c (t i) (θ i) ∧ B (Real.exp (t i))) (e : ℕ)
+  (he : e = 0 ∨ e = 1 ∧ ∃ x, Sector.trace n c x 0 ∧ B (Real.exp x)) : 2 * m + e ≤ (Sector.zone n c B).card
+'Sector.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.circles {n c : ℕ} (hn : 2 ≤ n) (hc : c ≤ 1) : 2 * (n - Sector.ell n c) ≤ (Sector.zone n c fun x => x = 1).card
+'Sector.circles' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.away {n c : ℕ} (hn : 2 ≤ n) (hc : c ≤ 1) :
+  Sector.ell n c ≤ (Sector.zone n c fun x => 1 < x).card ∧ Sector.ell n c ≤ (Sector.zone n c fun x => x < 1).card
+'Sector.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.zone (n c : ℕ) (B : ℝ → Prop) : Finset ℂ
+'Sector.zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.index (c i : ℕ) : ℕ
+'Sector.index' does not depend on any axioms
+Sector.partition (R : Multiset ℂ) :
+  (Multiset.filter (fun z => 1 < ‖z‖) R).card + (Multiset.filter (fun z => ‖z‖ < 1) R).card +
+      (Multiset.filter (fun z => ‖z‖ = 1) R).card =
+    R.card
+'Sector.partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.total (n c : ℕ) :
+  (Sector.zone n c fun x => 1 < x).card + (Sector.zone n c fun x => x < 1).card +
+      (Sector.zone n c fun x => x = 1).card =
+    (Sector.P n c).roots.toFinset.card
+'Sector.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.distribution (n c : ℕ) (hn : 2 ≤ n) (hc : c ≤ 1) :
+  (Sector.P n c).roots.Nodup ∧
+    (Sector.P n c).roots.card = 2 * n ∧
+      (Multiset.filter (fun z => 1 < ‖z‖) (Sector.P n c).roots).card = Sector.ell n c ∧
+        (Multiset.filter (fun z => ‖z‖ < 1) (Sector.P n c).roots).card = Sector.ell n c ∧
+          (Multiset.filter (fun z => ‖z‖ = 1) (Sector.P n c).roots).card = 2 * (n - Sector.ell n c)
+'Sector.distribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.minus (n : ℕ) (hn : 2 ≤ n) :
+  (NewtonTrace.family n).roots.Nodup ∧
+    (NewtonTrace.family n).roots.card = 2 * n ∧
+      (Multiset.filter (fun z => 1 < ‖z‖) (NewtonTrace.family n).roots).card = 2 * ((n - 1) / 6) + 1 ∧
+        (Multiset.filter (fun z => ‖z‖ < 1) (NewtonTrace.family n).roots).card = 2 * ((n - 1) / 6) + 1 ∧
+          (Multiset.filter (fun z => ‖z‖ = 1) (NewtonTrace.family n).roots).card = 2 * (n - (2 * ((n - 1) / 6) + 1))
+'Sector.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.plus (n : ℕ) (hn : 2 ≤ n) :
+  (Sector.P n 1).roots.Nodup ∧
+    (Sector.P n 1).roots.card = 2 * n ∧
+      (Multiset.filter (fun z => 1 < ‖z‖) (Sector.P n 1).roots).card = 2 * ((n + 2) / 6) ∧
+        (Multiset.filter (fun z => ‖z‖ < 1) (Sector.P n 1).roots).card = 2 * ((n + 2) / 6) ∧
+          (Multiset.filter (fun z => ‖z‖ = 1) (Sector.P n 1).roots).card = 2 * (n - 2 * ((n + 2) / 6))
+'Sector.plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk.far (s : Multiset ℂ) (z : ℂ) (r : ℝ) (hr : 0 ≤ r) (h : ∀ a ∈ s, r ≤ ‖z - a‖) :
+  r * ‖Polynomial.eval z (Polynomial.derivative (Disk.lin s))‖ ≤ ↑s.card * ‖Polynomial.eval z (Disk.lin s)‖
+'Disk.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk.near {p : Polynomial ℂ} (hp : p.Monic) (z : ℂ) (r : ℝ) (hr : 0 ≤ r)
+  (test : ↑p.natDegree * ‖Polynomial.eval z p‖ < r * ‖Polynomial.eval z (Polynomial.derivative p)‖) :
+  ∃ a ∈ p.roots, ‖z - a‖ < r
+'Disk.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+Disk.family_disk (n : ℕ) (hn : 2 ≤ n) (z : ℂ) (r : ℝ) (hr : 0 ≤ r)
+  (test :
+    2 * ↑n * ‖Polynomial.eval z (NewtonTrace.family n)‖ <
+      r * ‖Polynomial.eval z (Polynomial.derivative (NewtonTrace.family n))‖) :
+  ∃ a ∈ (NewtonTrace.family n).roots, ‖z - a‖ < r ∧ ‖z‖ - r < ‖a‖ ∧ ‖a‖ < ‖z‖ + r
+'Disk.family_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.monotoneProduct (s : Finset ℂ) (f g : ℂ → ℝ) (h : ∀ z ∈ s, 0 ≤ f z ∧ f z ≤ g z) :
+  0 ≤ ∏ z ∈ s, f z ∧ ∏ z ∈ s, f z ≤ ∏ z ∈ s, g z
+'Sector.Cert.monotoneProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.outerProduct (s : Multiset ℂ) :
+  (Multiset.map (fun x => max 1 ‖x‖) s).prod = (Multiset.map (fun x => ‖x‖) (Multiset.filter (fun x => 1 < ‖x‖) s)).prod
+'Sector.Cert.outerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.certify {n c : ℕ} {s : Finset ℂ} {R : ℝ} {lo hi : ℂ → ℝ} (hn : 2 ≤ n) (hc : c ≤ 1)
+  (t : Sector.Cert.Witness n c s R lo hi) :
+  (∀ z ∈ s, ∃! a, a ∈ (Sector.P n c).roots ∧ ‖z - a‖ < R) ∧
+    ∏ z ∈ s, lo z ≤ (Sector.P n c).mahlerMeasure ∧ (Sector.P n c).mahlerMeasure ≤ ∏ z ∈ s, hi z
+'Sector.Cert.certify' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.scaledTest {n c : ℕ} (w : ℂ) (a b d e : ℤ) (H T r : ℝ) (hH : 0 < H) (hT : 0 < T) (hr : 0 ≤ r)
+  (A : ↑a ^ 2 + ↑b ^ 2 = (H * ‖Polynomial.eval w (Sector.P n c)‖) ^ 2)
+  (B : ↑d ^ 2 + ↑e ^ 2 = (H / T * ‖Polynomial.eval w (Polynomial.derivative (Sector.P n c))‖) ^ 2)
+  (test : (2 * ↑n) ^ 2 * (↑a ^ 2 + ↑b ^ 2) < r ^ 2 * (↑d ^ 2 + ↑e ^ 2)) :
+  2 * ↑n * ‖Polynomial.eval w (Sector.P n c)‖ < r / T * ‖Polynomial.eval w (Polynomial.derivative (Sector.P n c))‖
+'Sector.Cert.scaledTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.compare {n c : ℕ} {s : Finset ℂ} {R : ℝ} {lo hi : ℂ → ℝ} {k b : ℕ} {u : Finset ℂ} {r : ℝ} {a d : ℂ → ℝ}
+  (hn : 2 ≤ n) (hc : c ≤ 1) (hk : 2 ≤ k) (hb : b ≤ 1) (t : Sector.Cert.Witness n c s R lo hi)
+  (v : Sector.Cert.Witness k b u r a d) (gap : ∏ z ∈ s, hi z < ∏ z ∈ u, a z) :
+  (Sector.P n c).logMahlerMeasure < (Sector.P k b).logMahlerMeasure
+'Sector.Cert.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.Witness (n c : ℕ) (s : Finset ℂ) (R : ℝ) (lo hi : ℂ → ℝ) : Prop
+'Sector.Cert.Witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.unit {n h x : ℝ} (r : PhaseOrder.Ratio n h x) : x ≤ 1
+'PhaseOrder.unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.pow_bounds {n h x : ℝ} (r : PhaseOrder.Ratio n h x) : 0 ≤ x ^ 3 ∧ x ^ 3 ≤ 1 ∧ 0 ≤ x ^ 5 ∧ x ^ 5 ≤ 1
+'PhaseOrder.pow_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.linear_upper {n h x : ℝ} (r : PhaseOrder.Ratio n h x) : 2 * n * (1 - x) ≤ h
+'PhaseOrder.linear_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.cubic_upper {n h x : ℝ} (r : PhaseOrder.Ratio n h x) : n * (1 - x ^ 3) ≤ 3 / 2 * h
+'PhaseOrder.cubic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.quintic_upper {n h x : ℝ} (r : PhaseOrder.Ratio n h x) : n * (1 - x ^ 5) ≤ 5 / 2 * h
+'PhaseOrder.quintic_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.cubic_lower {n h x : ℝ} (r : PhaseOrder.Ratio n h x) : 3 / 2 * h * (n - 3 / 2 * h) ≤ n ^ 2 * (1 - x ^ 3)
+'PhaseOrder.cubic_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.signed_step {n h x : ℝ} (r : PhaseOrder.Ratio n h x) (C D A B bound c d : ℝ) (hc : 0 ≤ c) (hd : 0 ≤ d)
+  (lc : c ≤ C) (ld : -d ≤ D) (lo : C * n ^ 2 + D * n - bound ≤ A) (hi : B ≤ C * n ^ 2 * x ^ 3 + D * n * x ^ 5 + bound)
+  (gap : 2 * bound < c * (3 / 2) * h * (n - 3 / 2 * h) - d * (5 / 2) * h) : B < A
+'PhaseOrder.signed_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.step {n h x : ℝ} (r : PhaseOrder.Ratio n h x) (C D A B bound : ℝ)
+  (coeff : 3e-2 ≤ C ∧ -1e-3 ≤ D ∨ 0.4 ≤ C ∧ -0.57 ≤ D)
+  (regime : h = 3 ∧ 318 ≤ n ∧ bound ≤ 19 ∨ h = 6 ∧ 210 ≤ n ∧ bound ≤ 19 ∨ h = 3 ∧ 100 ≤ n ∧ bound ≤ 6)
+  (lo : C * n ^ 2 + D * n - bound ≤ A) (hi : B ≤ C * n ^ 2 * x ^ 3 + D * n * x ^ 5 + bound) : B < A
+'PhaseOrder.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.window_upper {n h x : ℝ} (r : PhaseOrder.Ratio n h x) (small : h ≤ 5) (C D A u : ℝ) (cap : -u ≤ C)
+  (hu : 0 ≤ u) (hd : D ≤ 0.57) (b : A ≤ C * n ^ 2 * x ^ 3 + D * n * x ^ 5 + 19) :
+  A ≤ C * n ^ 2 + 7.5 * u * n + 0.57 * n + 19
+'PhaseOrder.window_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.window {n h x k y : ℝ} (p : PhaseOrder.Ratio n h x) (r : PhaseOrder.Ratio n k y) (hn : 210 ≤ n) (sh : h ≤ 5)
+  (sk : k ≤ 5) (C D A C' D' B u v : ℝ) (gap : 59e-3 ≤ C' - C) (caps : u + v ≤ 1.372) (hu : 0 ≤ u) (hv : 0 ≤ v)
+  (cu : -u ≤ C) (cv : C' ≤ v) (hd : D ≤ 0.57) (hd' : -0.57 ≤ D') (a : A ≤ C * n ^ 2 * x ^ 3 + D * n * x ^ 5 + 19)
+  (b : C' * n ^ 2 * y ^ 3 + D' * n * y ^ 5 - 19 ≤ B) : A < B
+'PhaseOrder.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.ratio_powers {n h x : ℝ} (r : PhaseOrder.Ratio n h x) (cap : n + h ≤ 1.097 * n) :
+  20 / 23 ≤ x ^ 3 ∧ 0.79 ≤ x ^ 5
+'PhaseOrder.ratio_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.wide_gap (X Y C E : ℝ) (lx : 20 / 23 ≤ X) (ux : X ≤ 1) (ly : 20 / 23 ≤ Y) (uy : Y ≤ 1)
+  (bands : C ≤ -1.3715 ∧ -0.6314 ≤ E ∨ C ≤ -0.6313 ∧ -303e-4 ≤ E ∨ C ≤ -302e-4 ∧ 0.4017 ≤ E ∨ C ≤ 0.4616 ∧ 0.6099 ≤ E) :
+  6e-2 ≤ E * Y - C * X
+'PhaseOrder.wide_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.wide_order (n A B U V : ℝ) (hn : 210 ≤ n) (gap : 6e-2 ≤ V - U) (a : A ≤ U * n ^ 2 + 0.57 * n + 5.5)
+  (b : V * n ^ 2 - 0.57 * n - 5.5 ≤ B) : A < B
+'PhaseOrder.wide_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.critical_order (n A B U V X Y D E : ℝ) (hn : 210 ≤ n) (leading : U ≤ V) (x0 : 0 ≤ X) (x1 : X ≤ 1)
+  (y : 0.79 ≤ Y) (d : D ≤ -10e-3) (e : 49e-3 ≤ E) (a : A ≤ U * n ^ 2 + (D * n + 5.5) * X)
+  (b : V * n ^ 2 + (E * n - 5.5) * Y ≤ B) : A < B
+'PhaseOrder.critical_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhaseOrder.Ratio (n h x : ℝ) : Prop
+'PhaseOrder.Ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.separated.lt {n c k b : ℕ} (h : Sector.Cert.separated n c k b) (hn : 2 ≤ n) (hc : c ≤ 1) (hk : 2 ≤ k)
+  (hb : b ≤ 1) : Sector.Cert.value n c < Sector.Cert.value k b
+'Sector.Cert.separated.lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.alternating (n c : ℕ) (hn : 2 ≤ n) (hc : c ≤ 1)
+  (small :
+    n < 100 →
+      if Sector.Cert.phase n c ∈ {1, 2, 3} then Sector.Cert.separated (n + 3) (1 - c) n c
+      else Sector.Cert.separated n c (n + 3) (1 - c))
+  (large :
+    100 ≤ n →
+      ∃ C D x L,
+        PhaseOrder.Ratio (↑n) 3 x ∧
+          (3e-2 ≤ C ∧ -1e-3 ≤ D ∨ 0.4 ≤ C ∧ -0.57 ≤ D) ∧
+            C * ↑n ^ 2 + D * ↑n - 5.4 ≤ ↑n ^ 3 * √↑n * (Sector.Cert.sign n c * (Sector.Cert.value n c - L)) ∧
+              ↑n ^ 3 * √↑n * (Sector.Cert.sign n c * (Sector.Cert.value (n + 3) (1 - c) - L)) ≤
+                C * ↑n ^ 2 * x ^ 3 + D * ↑n * x ^ 5 + 5.4) :
+  Sector.Cert.phase (n + 3) (1 - c) = Sector.Cert.phase n c ∧
+    Sector.Cert.sign n c * Sector.Cert.value (n + 3) (1 - c) < Sector.Cert.sign n c * Sector.Cert.value n c
+'Sector.Cert.alternating' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.endpoint (i c j d : ℕ) (n H L U V X Y D E : ℝ) (hn : 210 ≤ n) (hH : 0 < H) (lead : U ≤ V) (x0 : 0 ≤ X)
+  (x1 : X ≤ 1) (y : 0.79 ≤ Y) (d3 : D ≤ -10e-3) (d1 : 49e-3 ≤ E)
+  (upper : H * (Sector.Cert.value i c - L) ≤ U * n ^ 2 + (D * n + 5.5) * X)
+  (lower : V * n ^ 2 + (E * n - 5.5) * Y ≤ H * (Sector.Cert.value j d - L)) :
+  Sector.Cert.value i c < Sector.Cert.value j d
+'Sector.Cert.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.reversal (i c j d : ℕ → ℕ) (scale : ℕ → ℝ) (u v : ℝ) (h : u < v)
+  (pos : ∀ᶠ (n : ℕ) in Filter.atTop, 0 < scale n)
+  (limit :
+    Filter.Tendsto (fun n => scale n * (Sector.Cert.value (j n) (d n) - Sector.Cert.value (i n) (c n))) Filter.atTop
+      (nhds (u - v))) :
+  ∀ᶠ (n : ℕ) in Filter.atTop, Sector.Cert.value (j n) (d n) < Sector.Cert.value (i n) (c n)
+'Sector.Cert.reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.excludeTail (c : ℕ) (cut L : ℝ) (low : cut < L)
+  (anchors : ∀ (n : ℕ), 315 ≤ n → n ≤ 320 → cut < Sector.Cert.value n c)
+  (step : ∀ (n : ℕ), 315 ≤ n → Sector.Cert.value n c < Sector.Cert.value (n + 6) c ∨ L ≤ Sector.Cert.value (n + 6) c)
+  (n : ℕ) (hn : 315 ≤ n) : cut < Sector.Cert.value n c
+'Sector.Cert.excludeTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.value (n c : ℕ) : ℝ
+'Sector.Cert.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.phase (n c : ℕ) : ℕ
+'Sector.Cert.phase' does not depend on any axioms
+Sector.Cert.sign (n c : ℕ) : ℝ
+'Sector.Cert.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+Sector.Cert.separated (n c k b : ℕ) : Prop
+'Sector.Cert.separated' depends on axioms: [propext, Classical.choice, Quot.sound]

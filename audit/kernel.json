@@ -1,0 +1,296 @@
+[
+  {
+    "module": "NewtonTrace",
+    "sha256": "1f452d9b6fb45c89739ca3e73e04a704f6300949fc37509988d72f0905c0ec3d",
+    "checked_at": "2026-12-18T23:22:31.021016+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Actual",
+    "sha256": "965b3d1e396ad157a156fc870aaa616399a2a584e10ed621246fe8b75b030471",
+    "checked_at": "2026-12-18T23:23:29.280552+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Spectral",
+    "sha256": "e63b5e52f222e85f9810e1763861c5b510cb855bfdee417bf29bf582968847d9",
+    "checked_at": "2026-12-18T23:24:16.572535+08:00",
+    "kernel": true
+  },
+  {
+    "module": "AnalyticTail",
+    "sha256": "7408917a7304f37592812b79dc4f6fe489ab6226d5189238c43f3396c8fd9a46",
+    "checked_at": "2026-12-18T23:25:12.612683+08:00",
+    "kernel": true
+  },
+  {
+    "module": "FiniteBasis",
+    "sha256": "155207b75f719285503b263d693dd06093a2bfb9fc0ccedd8e7f9d853466de30",
+    "checked_at": "2026-12-18T23:26:07.278910+08:00",
+    "kernel": true
+  },
+  {
+    "module": "AllRanges",
+    "sha256": "021ce4ccafa20b92c8f82215760cc1575f099294110864faec7fef007cb7723c",
+    "checked_at": "2026-12-18T23:27:08.685589+08:00",
+    "kernel": true
+  },
+  {
+    "module": "WeightedSpectrum",
+    "sha256": "cb481cb3664fc1835a55879ea68c15e6562bb3d70f53bf2912ced4a58e16012d",
+    "checked_at": "2026-12-18T23:31:36.029297+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Polar",
+    "sha256": "d41204e78227f8e624d49305d02ac8a4282886f81970d8709d9670a656490d8d",
+    "checked_at": "2026-12-18T23:32:27.680047+08:00",
+    "kernel": true
+  },
+  {
+    "module": "FrameBound",
+    "sha256": "07a0a338fc693fbda7fedfe846e6b0873d495d6215e1fce43b886e05e48c215f",
+    "checked_at": "2026-12-18T23:33:25.318199+08:00",
+    "kernel": true
+  },
+  {
+    "module": "MatrixFrame",
+    "sha256": "c789ff3d76d74afe5e98303ac2becbcf9a22822c58d1850064619b3c713ec108",
+    "checked_at": "2026-12-18T23:34:20.947252+08:00",
+    "kernel": true
+  },
+  {
+    "module": "TraceModes",
+    "sha256": "5d4954e24bd84688afa822d012fd944751fbb5a452ea0039e42234ac2dcbba1f",
+    "checked_at": "2026-12-18T23:35:16.086293+08:00",
+    "kernel": true
+  },
+  {
+    "module": "RootEnergy",
+    "sha256": "db35fa615cd3e8bded3f5835a83424a6d5cc3131cfd2a168217ce37f031eb0ee",
+    "checked_at": "2026-12-18T23:36:08.024990+08:00",
+    "kernel": true
+  },
+  {
+    "module": "TraceRoots",
+    "sha256": "6564b101096307bf6c502769aff675fe3dfbba0827ff727ac431db5c6421910c",
+    "checked_at": "2026-12-18T23:41:56.224872+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Measure",
+    "sha256": "aa3a4e2a57c471d3bdbea721162fad9bb507e2e75b28165f5c294cd157006b42",
+    "checked_at": "2026-12-18T23:42:53.205583+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Quadratic",
+    "sha256": "2d357562f8ca184a572b671b3b1df08798f09a6de8c3ecfe012e0403c02ced95",
+    "checked_at": "2026-12-18T23:44:56.223507+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Lift",
+    "sha256": "c59c3d5b7b612b53f003a8f807022d44c7a7c3da3a45ef8cc7d7b9df3cfb5d24",
+    "checked_at": "2026-12-18T23:46:01.544425+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Compress",
+    "sha256": "8eccffd0a713b5b81a9b85a6edbb0bce22d7fc64b8f16f72c0b8e0ab2ba21c76",
+    "checked_at": "2026-12-18T23:38:58.883330+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Gram",
+    "sha256": "b657394a8de3e388e88244fbed2b9e50ac27f104950b7dc4bce97701d5beb963",
+    "checked_at": "2026-12-18T23:37:04.281113+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Radial",
+    "sha256": "60b4867f6f9acb8a04d4f9b1c23f654a63fbce83b30c8d5a211eac165697fff3",
+    "checked_at": "2026-12-18T23:40:45.744149+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Basis",
+    "sha256": "6ff9036eb44229bfca22458cb6a0b272573167b88ede6efb6ba7a544d97905f0",
+    "checked_at": "2026-12-18T23:38:00.880377+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Large",
+    "sha256": "39455163e353b4c9ef7c51c227764da83cc568011cf8880d108715c90fdee09a",
+    "checked_at": "2026-12-18T23:43:53.005857+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Minimum",
+    "sha256": "00ba2d91ffe1018c09684dcc96f34f8d7dda7a624c29fbc055259c49c99b4bb2",
+    "checked_at": "2026-12-18T23:47:42.622338+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GList",
+    "sha256": "e95f229750a83f4d703fd0e658b1ea75b2d519b8e98f206c2996d2d004f84ec6",
+    "checked_at": "2026-12-18T23:21:38.620362+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GHorner",
+    "sha256": "9500d97d3f1f6cdb0be5b111d2e79d750e8cee876751db98d517d104de902d8e",
+    "checked_at": "2026-12-18T23:22:43.526429+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GMeasure",
+    "sha256": "83a3bd46ef60e04d648415e8b4c6d5a043f4418142293ba63e7e6d1c2df9fd92",
+    "checked_at": "2026-12-18T23:23:14.672850+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GHeight",
+    "sha256": "4960a900dda993b4566ad259fb5670a0524409703834f7b1ce376e9d67c4ac6b",
+    "checked_at": "2026-12-18T23:23:56.152020+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GProof",
+    "sha256": "ec54ec70006670760dd34677e4d4c4f003f6b0f80d73356f5353c7c30c3e7c36",
+    "checked_at": "2026-12-18T23:25:27.705839+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GCases2",
+    "sha256": "1e0a5e85f51d173256adfe8178f29b7c33f1d40b107e1e28190913637740e41c",
+    "checked_at": "2026-12-18T23:22:14.379317+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GCases20",
+    "sha256": "74ebe2d9e9263e77cdc93f274e5f0d2bab064ac874187b527fc1bf9de195f05e",
+    "checked_at": "2026-12-18T23:24:31.858752+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GCases32",
+    "sha256": "044d3ddd1fe0741bee03aa2b1e57988b066a369537fad6bc133d4d75c0492ad5",
+    "checked_at": "2026-12-18T23:27:04.097758+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GCases39",
+    "sha256": "d9562fcf0c28dcb6d7e372c8e7ac7895e737af763eb33eb41857e3105fe31ef8",
+    "checked_at": "2026-12-18T23:29:39.495112+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GFinite",
+    "sha256": "55a030d0cd552c2865e88d862141c2461a3ad317d10a6e1b5de719c7638dd926",
+    "checked_at": "2026-12-18T23:29:17.628931+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Doubles",
+    "sha256": "6b5927b15cf027bea29596d926b80ed57cfc3de0fd9673d1988b39fe4902f976",
+    "checked_at": "2026-12-18T23:24:47.050052+08:00",
+    "kernel": true
+  },
+  {
+    "module": "DScalar",
+    "sha256": "599fb6c26d79d591377672a46537b1bf19054aa46f04c6f137c23bc4a1b5cbbe",
+    "checked_at": "2026-12-18T23:29:34.054094+08:00",
+    "kernel": true
+  },
+  {
+    "module": "DGrid",
+    "sha256": "d84aeb7a9c791976d611c82fcc70d864cae0becc594773a3040b9a80aa4395cd",
+    "checked_at": "2026-12-18T23:30:37.952947+08:00",
+    "kernel": true
+  },
+  {
+    "module": "GridSum",
+    "sha256": "39142bc8eda0d68d17adeef410f57adee008d0aa03d2068a8c9393676aec7969",
+    "checked_at": "2026-12-18T23:30:33.716330+08:00",
+    "kernel": true
+  },
+  {
+    "module": "SpectralBridge",
+    "sha256": "d20d5dafb7d43b1864a3824dd4b03f88c3744869e740fdcd432c35b955e77068",
+    "checked_at": "2026-12-18T23:27:48.534643+08:00",
+    "kernel": true
+  },
+  {
+    "module": "UniformLT",
+    "sha256": "88cc152cf2f15f2cc1c99aca582aa9fd853d83664e775d9d715554a94c9bcad9",
+    "checked_at": "2026-12-18T23:31:31.949382+08:00",
+    "kernel": true
+  },
+  {
+    "module": "FirstThree",
+    "sha256": "0198001cfb73228abd3cd59ca8912aea119bd89b42e963ea43ac37bb8d6b719d",
+    "checked_at": "2026-12-18T23:32:19.605363+08:00",
+    "kernel": true
+  },
+  {
+    "module": "RootBox",
+    "sha256": "8e84166bf93a8a793666a067ca0cc98a1ae742e7eae0b3b614fa134dbc19a54a",
+    "checked_at": "2026-12-19T00:35:26.428427+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Arc",
+    "sha256": "87a58d28ed50fd7f29601617702b10defb229545f9c36da67ec7389b57e0b7ea",
+    "checked_at": "2026-12-19T00:36:29.990600+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Ray",
+    "sha256": "02bcbaa2e7c63e0ee03fce22882859be42192db7bcb8337193f60e38f1b6dc65",
+    "checked_at": "2026-12-19T00:35:58.725463+08:00",
+    "kernel": true
+  },
+  {
+    "module": "SectorPolar",
+    "sha256": "a0d0f914b51d51b8e6abac7d1afbb7f3a31c52960810f6f6be3cb1af14894772",
+    "checked_at": "2026-12-19T01:37:53.760365+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Bounds",
+    "sha256": "fa26658babe72968b3dc06bbddf4d76283e46c99c05dd0e77f51c6c7e73101f1",
+    "checked_at": "2026-12-19T01:38:54.563244+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Distribution",
+    "sha256": "ce6dd34a54e1adaf6d74e01dddb3eabf372adebd804cf4f91ac79bdf55b93068",
+    "checked_at": "2026-12-19T01:39:59.131980+08:00",
+    "kernel": true
+  },
+  {
+    "module": "Disk",
+    "sha256": "bc56236e8d30ecbe4e5e397074e22798668cb80cab3e854166dd1d61110e2572",
+    "checked_at": "2026-12-18T23:28:05.460854+08:00",
+    "kernel": true
+  },
+  {
+    "module": "DiskBridge",
+    "sha256": "242aa47983b1d0afce33be3f839a08a88dae6a7012ec8368ee568894830fada0",
+    "checked_at": "2026-12-19T01:41:06.765323+08:00",
+    "kernel": true
+  },
+  {
+    "module": "PhaseOrder",
+    "sha256": "b23487077d13f5a1b853a0b01d9d7bbe77d384855a6d5905f117969c70653bf7",
+    "checked_at": "2026-12-19T01:30:48.890022+08:00",
+    "kernel": true
+  },
+  {
+    "module": "OrderLink",
+    "sha256": "db00f63634977bb00d4164af9d50d03fae5c30b11e2e1a31a7bfb3686447896b",
+    "checked_at": "2026-12-19T01:42:09.675682+08:00",
+    "kernel": true
+  }
+]

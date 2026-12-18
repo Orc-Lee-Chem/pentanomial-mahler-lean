@@ -1,0 +1,5 @@
+PASS 70 coefficients. Upper bounds for slope, A, B and C:
+   477489/1000000 1243139/1000000 2747168/1000000 4361871/1000000
+PASS N >= 70 : total scaled error < 7110481 / 1000000 < 36/5
+PASS N >= 100 : total scaled error < 5311184 / 1000000 < 27/5
+PASS N >= 210 : total scaled error < 3547240 / 1000000 < 18/5

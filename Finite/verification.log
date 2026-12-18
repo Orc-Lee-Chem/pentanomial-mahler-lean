@@ -1,0 +1,31 @@
+PASS 2..219: 15986 disks including conjugates.
+PASS 2..320: 34133 disks including conjugates, 638 polynomials.
+Worst Rouche ratio strictly below 9966/1000000.
+PASS 424 strict step-6 comparisons with starts 2..213.
+Smallest certified difference of multiplicative measures: >= 522539205233419/10^21 at n=211 chi=1.
+PASS 626 strict step-6 comparisons with starts 2..314.
+Smallest certified difference of multiplicative measures: >= 197169065790136/10^21 at n=313 chi=1.
+PASS 632 strict step-3 comparisons with starts 2..317.
+Smallest certified difference of multiplicative measures: >= 97414578655732/10^21 at n=316 chi=0.
+Boundary n=9: [0, 5, 4, 1, 3, 2]
+PASS both families, width 3: order holds at all starts 10..318 and fails at 9.
+Boundary n=39: [0, 0, 5, 5, 4, 4, 3, 1, 3, 1, 2, 2]
+PASS both families, width 6: order holds at all starts 40..315 and fails at 39.
+Boundary n=39: [0, 5, 4, 1, 3, 2]
+PASS single family chi=0 width 6: starts 40..315, fails at 39.
+Boundary n=36: [0, 5, 4, 1, 3, 2]
+PASS single family chi=1 width 6: starts 37..315, fails at 36.
+PASS 7090 distinct-phase pairs with smaller N=2..209, larger N <= 1.097 times smaller.
+PASS rational margins for ratio theorem assuming coefficient boxes and 5.5 error.
+PASS strict reversal at N=300000 and 329098 (both chi=1) for rounded ratio 1.097, given the estimate with 19.
+PASS chi=0 first 50 below 315, largest selected parameter 180.
+First ten N (equal values in ascending N): [6, 5, 12, 18, 11, 24, 17, 30, 36, 23]
+PASS chi=1 first 50 below 315, largest selected parameter 177.
+First ten N (equal values in ascending N): [2, 3, 9, 8, 15, 21, 14, 27, 33, 20]
+PASS 638 combined values: only equality is M(2,1)=M(3,1)=1.
+Combined first ten pairs (N,chi): [(2, 1), (3, 1), (6, 0), (5, 0), (9, 1), (12, 0), (8, 1), (15, 1), (18, 0), (11, 0)]
+tail margin step=3 N>=318 |C|>=3/100: 391/100
+tail margin step=3 N>=318 |C|>=2/5: 4133/8
+tail margin step=6 N>=210 |C|>=3/100: 2927/200
+tail margin step=6 N>=210 |C|>=2/5: 13109/20
+PASS tail implications, CONDITIONAL on the stated error bound and rational coefficient boxes.
