@@ -15,3 +15,7 @@ Start with [reproduction instructions](REPRODUCE.md), the [axiom audit](AUDIT.md
 ## AI assistance and scope
 
 AI tools assisted in preparing the proofs, Lean development, computations, and documentation. The Lean results and the paper/external-certificate arguments are separated in AUDIT.md and proofs/Extrema.md. The top-fifty lists, sharp starts and ordering ratios are not all formalized in Lean. This release has not undergone independent peer review or platform certification, does not settle the general Lehmer problem, and makes no priority claim.
+
+## Shared analytic companion
+
+`paper/two-families.pdf` and its LaTeX source are the same analytic companion included in the [A release](https://github.com/Orc-Lee-Chem/mahler-period-six). The shared paper is one result, not two; this repository supplies the C-specific Lean development, finite certificates and ordering boundary.
